@@ -1,41 +1,36 @@
 # Kept website
 
-Official product, support, and privacy website for Kept on macOS.
+The product, support and privacy pages of Kept for Mac: https://yunusislegel-kept.github.io/kept-support/
 
-## Local preview
+Plain HTML and CSS, no scripts, no tracking. GitHub Pages publishes the `main` branch from the root folder.
+
+## Change something
+
+| What | Where |
+| --- | --- |
+| Texts of the landing page, 7 languages | `_site-src/locales.mjs` |
+| Layout of the landing page | `_site-src/index.template.html` |
+| Support and privacy pages, English | `support.html`, `privacy.html` |
+| Look | `assets/site.css` |
+| App pictures, one folder per language | `assets/pictures/` (sizes in `sizes.json`) |
+| Picture for shared links, 1200 × 630 | `assets/kept-social-preview.png` |
+
+Then build, check and look at it:
 
 ```bash
 node scripts/build-site.mjs
+node scripts/verify-site.mjs
 python3 -m http.server 8080
 ```
 
-Open `http://localhost:8080`.
+The build writes `index.html`, the language folders, `sitemap.xml` and `robots.txt`. Do not edit those by hand.
 
-## Localized pages
+## Keep these addresses
 
-Landing-page copy lives in `_site-src/locales.mjs`. The generator writes English to the repository root and the other supported languages to `tr/`, `de/`, `fr/`, `es/`, `pt-BR/`, and `ja/`.
+The app and the App Store link to `support.html` and `privacy.html`. Do not rename them.
 
-When the final custom domain is ready, rebuild canonical URLs with:
+The privacy policy names GitHub Pages as the web host. If the site moves, change that line and the date in the same step. For another address, build with `KEPT_SITE_URL="https://example.com" node scripts/build-site.mjs`; `firebase.json` holds settings for Firebase Hosting.
 
-```bash
-KEPT_SITE_URL="https://your-domain.example" node scripts/build-site.mjs
-```
+## Not used any more
 
-## Product media
-
-The homepage uses:
-
-- `assets/media/kept-demo.mp4` — 16:9 H.264 product film, user-controlled playback (about 17 MB)
-- `assets/media/kept-demo-poster.jpg` — 16:9 poster image
-- `assets/media/kept-demo-en.vtt` — English accessibility captions
-- `assets/kept-social-preview.png` — 1200 × 630 social preview
-
-Replace a file while keeping its filename, then verify the site locally. Keep the product film compact because Firebase Hosting's free transfer quota is finite.
-
-The current film contains a brief self-chat sharing shot. Replace it with a clean capture before using the website as a long-term press kit.
-
-## Hosting
-
-GitHub Pages currently publishes the `main` branch from the repository root. `firebase.json` prepares the same static files for Firebase Hosting; no Firebase project ID is committed, and deployment is intentionally left for the custom-domain migration.
-
-The privacy policy currently identifies GitHub Pages as the web host. Update that disclosure and its date in the same release that moves the live domain to Firebase Hosting.
+`assets/site.js`, `assets/KeptLogo.png` and `assets/media/` belong to the page before December 2026.

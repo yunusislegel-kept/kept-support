@@ -1,140 +1,91 @@
+// Writes the landing page in every language, sitemap.xml and robots.txt.
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { locales } from "../_site-src/locales.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const templatePath = path.join(root, "_site-src", "index.template.html");
-const template = await readFile(templatePath, "utf8");
+const template = await readFile(path.join(root, "_site-src", "index.template.html"), "utf8");
 const siteUrl = process.env.KEPT_SITE_URL || "https://yunusislegel-kept.github.io/kept-support";
-const localeCodes = ["en", "tr", "de", "fr", "es", "pt-BR", "ja"];
-const localeLabels = {
-  en: "English",
-  tr: "Türkçe",
-  de: "Deutsch",
-  fr: "Français",
-  es: "Español",
-  "pt-BR": "Português",
-  ja: "日本語"
-};
-const ogLocales = {
-  en: "en_US",
-  tr: "tr_TR",
-  de: "de_DE",
-  fr: "fr_FR",
-  es: "es_ES",
-  "pt-BR": "pt_BR",
-  ja: "ja_JP"
-};
+const appStore = "https://apps.apple.com/app/id6772479708";
 
-function escapeHtml(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
-}
+const languages = {
+  en: { name: "English", og: "en_US" },
+  tr: { name: "Türkçe", og: "tr_TR" },
+  de: { name: "Deutsch", og: "de_DE" },
+  fr: { name: "Français", og: "fr_FR" },
+  es: { name: "Español", og: "es_ES" },
+  "pt-BR": { name: "Português", og: "pt_BR" },
+  ja: { name: "日本語", og: "ja_JP" }
+};
+const codes = Object.keys(languages);
 
-function flatten(value, prefix = "", result = {}) {
-  for (const [key, item] of Object.entries(value)) {
-    const nextKey = prefix ? `${prefix}.${key}` : key;
-    if (item && typeof item === "object" && !Array.isArray(item)) flatten(item, nextKey, result);
-    else result[nextKey] = item;
+// Width and height of the pictures in assets/pictures, in pixels.
+const pictures = JSON.parse(await readFile(path.join(root, "assets", "pictures", "sizes.json"), "utf8"));
+
+const escape = (text) => String(text)
+  .replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
+const pageUrl = (code) => (code === "en" ? `${siteUrl}/` : `${siteUrl}/${code}/`);
+
+function build(code) {
+  const copy = locales[code];
+  const base = code === "en" ? "./" : "../";
+  const text = (key) => key.split(".").reduce((value, part) => value?.[part], copy)
+    ?? (() => { throw new Error(`${code}: no text for ${key}`); })();
+
+  function picture(name, altKey) {
+    const [width, height] = pictures[name];
+    const file = (size) => `${base}assets/pictures/${code}/${name}${size}.webp`;
+    const first = name === "pdf";
+    const sizes = first ? "(max-width: 1208px) 95vw, 1160px" : "(max-width: 860px) 95vw, 752px";
+    return `<img class="window" src="${file("")}" srcset="${file("-small")} ${width / 2}w, ${file("")} ${width}w" sizes="${sizes}"`
+      + ` width="${width / 2}" height="${height / 2}" alt="${escape(text(altKey))}"${first ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
   }
-  return result;
-}
 
-function localeUrl(locale) {
-  return locale === "en" ? `${siteUrl}/` : `${siteUrl}/${locale}/`;
-}
+  const markup = {
+    hreflangLinks: [...codes.map((other) => [other, other]), ["x-default", "en"]]
+      .map(([label, other]) => `<link rel="alternate" hreflang="${label}" href="${pageUrl(other)}">`).join("\n  "),
+    ogLocaleAlternates: codes.filter((other) => other !== code)
+      .map((other) => `<meta property="og:locale:alternate" content="${languages[other].og}">`).join("\n  "),
+    languageLinks: codes.map((other) => `<li><a href="${base}${other === "en" ? "" : `${other}/`}" lang="${other}" hreflang="${other}"`
+      + `${other === code ? ' aria-current="page"' : ""}>${languages[other].name}</a></li>`).join("\n          "),
+    structuredData: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      name: "Kept: Clipboard & PDF Editor",
+      applicationCategory: "ProductivityApplication",
+      operatingSystem: "macOS 13.0 or later",
+      url: pageUrl(code),
+      downloadUrl: appStore,
+      image: `${siteUrl}/assets/kept-icon.png`,
+      screenshot: `${siteUrl}/assets/pictures/${code}/pdf.webp`,
+      description: copy.meta.description,
+      inLanguage: code,
+      author: { "@type": "Person", name: "Yunus İşlegel" },
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", category: "Free download with an optional one-time in-app purchase" }
+    }).replaceAll("<", "\\u003c")
+  };
+  const values = { lang: code, base, siteUrl, appStore, canonical: pageUrl(code), ogLocale: languages[code].og, languageName: languages[code].name };
 
-function makeLanguageOptions(activeLocale) {
-  return localeCodes.map((locale) => {
-    const selected = locale === activeLocale ? " selected" : "";
-    return `<option value="${locale}"${selected}>${localeLabels[locale]}</option>`;
-  }).join("\n              ");
-}
-
-function makeHreflangLinks() {
-  const links = localeCodes.map((locale) =>
-    `<link rel="alternate" hreflang="${locale}" href="${localeUrl(locale)}">`
-  );
-  links.push(`<link rel="alternate" hreflang="x-default" href="${localeUrl("en")}">`);
-  return links.join("\n  ");
-}
-
-function makeOgAlternates(activeLocale) {
-  return localeCodes
-    .filter((locale) => locale !== activeLocale)
-    .map((locale) => `<meta property="og:locale:alternate" content="${ogLocales[locale]}">`)
-    .join("\n  ");
-}
-
-function makeStructuredData(locale, copy) {
-  const data = {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    name: "Kept: Clipboard & PDF Editor",
-    applicationCategory: "ProductivityApplication",
-    operatingSystem: "macOS 13.0 or later",
-    url: localeUrl(locale),
-    downloadUrl: "https://apps.apple.com/app/id6772479708",
-    image: `${siteUrl}/assets/kept-social-preview.png`,
-    description: copy.meta.description,
-    softwareVersion: "2.0",
-    author: {
-      "@type": "Person",
-      name: "Yunus İşlegel"
-    },
-    offers: {
-      "@type": "Offer",
-      category: "Free download with optional one-time in-app purchase"
+  return template.replace(/^( *)\{\{(\w+):([^}]+)\}\}|\{\{([^}]+)\}\}/gm, (_, indent = "", kind, argument, key) => {
+    const lines = (items) => items.map((item) => indent + item).join("\n");
+    switch (kind) {
+      case "picture": return indent + picture(...argument.split(":"));
+      case "list": return lines(text(argument).map((item) => `<li>${escape(item)}</li>`));
+      case "facts": return lines(text(argument).map(([title, body]) => `<div><h3>${escape(title)}</h3><p>${escape(body)}</p></div>`));
+      case "questions": return lines(text(argument).map(([question, answer]) => `<details><summary>${escape(question)}</summary><p>${escape(answer)}</p></details>`));
     }
-  };
-  return JSON.stringify(data).replaceAll("<", "\\u003c");
+    return markup[key] ?? escape(values[key] ?? text(key));
+  });
 }
 
-async function buildLocale(locale) {
-  const copy = locales[locale];
-  if (!copy) throw new Error(`Missing locale: ${locale}`);
-  const isRoot = locale === "en";
-  const outputDir = isRoot ? root : path.join(root, locale);
-  const outputPath = path.join(outputDir, "index.html");
-  const values = {
-    ...flatten(copy),
-    lang: locale,
-    dir: "ltr",
-    rootPrefix: isRoot ? "./" : "../",
-    assetPrefix: isRoot ? "./" : "../",
-    canonical: localeUrl(locale),
-    siteUrl,
-    ogLocale: ogLocales[locale],
-    hreflangLinks: makeHreflangLinks(),
-    ogLocaleAlternates: makeOgAlternates(locale),
-    languageOptions: makeLanguageOptions(locale),
-    structuredData: makeStructuredData(locale, copy)
-  };
-  let html = template;
-  for (const [key, rawValue] of Object.entries(values)) {
-    const shouldEscape = !["hreflangLinks", "ogLocaleAlternates", "languageOptions", "structuredData"].includes(key);
-    html = html.replaceAll(`{{${key}}}`, shouldEscape ? escapeHtml(rawValue) : String(rawValue));
-  }
-  const unresolved = [...html.matchAll(/\{\{([^}]+)\}\}/g)].map((match) => match[1]);
-  if (unresolved.length) throw new Error(`${locale}: unresolved placeholders: ${[...new Set(unresolved)].join(", ")}`);
-  await mkdir(outputDir, { recursive: true });
-  await writeFile(outputPath, html);
+for (const code of codes) {
+  const folder = code === "en" ? root : path.join(root, code);
+  await mkdir(folder, { recursive: true });
+  await writeFile(path.join(folder, "index.html"), build(code));
 }
 
-for (const locale of localeCodes) await buildLocale(locale);
-
-const sitemapUrls = [
-  ...localeCodes.map(localeUrl),
-  `${siteUrl}/support.html`,
-  `${siteUrl}/privacy.html`
-];
-const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${sitemapUrls.map((url) => `  <url><loc>${url}</loc></url>`).join("\n")}\n</urlset>\n`;
-await writeFile(path.join(root, "sitemap.xml"), sitemap);
+const addresses = [...codes.map(pageUrl), `${siteUrl}/support.html`, `${siteUrl}/privacy.html`];
+await writeFile(path.join(root, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${addresses.map((url) => `  <url><loc>${url}</loc></url>`).join("\n")}\n</urlset>\n`);
 await writeFile(path.join(root, "robots.txt"), `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`);
-
-console.log(`Built ${localeCodes.length} localized pages for ${siteUrl}`);
+console.log(`Built the landing page in ${codes.length} languages for ${siteUrl}`);

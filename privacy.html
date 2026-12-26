@@ -1,657 +1,218 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Privacy Policy — Kept</title>
-  <meta name="description" content="How Kept handles your data. The short answer: clipboard data stays on your Mac." />
-  <meta name="robots" content="index,follow" />
-  <meta name="theme-color" content="#050706" />
-  <link rel="canonical" href="https://yunusislegel-kept.github.io/kept-support/privacy.html" />
-  <link rel="icon" type="image/png" href="./assets/KeptLogo.png" />
-  <style>
-    :root {
-      color-scheme: dark;
-      --bg: #050706;
-      --panel: #0b0f0d;
-      --card: #111512;
-      --card-soft: #151a16;
-      --border: rgba(235, 244, 238, 0.11);
-      --border-strong: rgba(235, 244, 238, 0.2);
-      --text: #f0f3ef;
-      --muted: #8f9d94;
-      --muted-strong: #c1cbc4;
-      --accent: #a4c7af;
-      --accent-soft: rgba(164, 199, 175, 0.09);
-      --shadow: 0 30px 90px rgba(0, 0, 0, 0.46);
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body { background: var(--bg); }
-
-    body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Arial, sans-serif;
-      background:
-        radial-gradient(circle at 18% 0%, rgba(113, 142, 122, 0.12), transparent 34%),
-        radial-gradient(circle at 86% 8%, rgba(207, 220, 211, 0.04), transparent 30%),
-        linear-gradient(155deg, #050706, #080b09 48%, #040605);
-      color: var(--text);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-
-    .wrap {
-      width: min(960px, calc(100% - 32px));
-      margin: 0 auto;
-      padding: 32px 0 48px;
-    }
-
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 14px;
-      border: 1px solid var(--border);
-      background: rgba(10, 13, 11, 0.72);
-      border-radius: 999px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      margin-bottom: 28px;
-    }
-
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: var(--text);
-      font-size: 17px;
-    }
-    .brand img { width: 28px; height: 28px; border-radius: 8px; display: block; }
-
-    .topnav { display: inline-flex; gap: 4px; align-items: center; }
-    .topnav a {
-      color: var(--muted-strong);
-      font-weight: 700;
-      font-size: 14px;
-      padding: 8px 12px;
-      border-radius: 999px;
-    }
-    .topnav a:hover { background: var(--accent-soft); color: var(--accent); text-decoration: none; }
-    .topnav a.cta { background: #e0e8e2; color: #0a0d0b; padding: 8px 14px; }
-    .topnav a.cta:hover { background: #f2f5f2; color: #0a0d0b; }
-
-    .hero {
-      border: 1px solid var(--border);
-      background: linear-gradient(145deg, rgba(27, 32, 28, 0.78), rgba(7, 10, 8, 0.88));
-      border-radius: 32px;
-      padding: 42px;
-      box-shadow: var(--shadow);
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      width: 360px;
-      height: 360px;
-      border-radius: 999px;
-      background: rgba(164, 199, 175, 0.055);
-      right: -140px;
-      bottom: -160px;
-      pointer-events: none;
-    }
-
-    .hero-logo {
-      width: 72px;
-      height: 72px;
-      border-radius: 20px;
-      border: 1px solid var(--border-strong);
-      background: rgba(255, 255, 255, 0.045);
-      padding: 8px;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
-      display: block;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      font-size: 13px;
-      font-weight: 800;
-      border: 1px solid rgba(124, 199, 160, 0.22);
-      margin-top: 22px;
-    }
-
-    h1 {
-      font-size: clamp(34px, 4.6vw, 60px);
-      line-height: 1.04;
-      letter-spacing: -0.05em;
-      margin: 16px 0 14px;
-      max-width: 760px;
-    }
-
-    h2 {
-      margin: 0 0 12px;
-      font-size: 23px;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    h3 { margin: 0 0 8px; font-size: 17px; letter-spacing: -0.02em; }
-
-    p, li { color: var(--muted); }
-    p { margin: 10px 0 0; }
-    p:first-child { margin-top: 0; }
-    ul { margin: 12px 0 0; padding-left: 20px; }
-    li { margin: 6px 0; }
-    code { background: rgba(124, 199, 160, 0.10); padding: 2px 6px; border-radius: 6px; font-size: 0.92em; color: var(--muted-strong); }
-
-    .lead { font-size: 17px; max-width: 760px; color: var(--muted-strong); }
-
-    .notice {
-      border: 1px solid rgba(124, 199, 160, 0.24);
-      background: rgba(124, 199, 160, 0.09);
-      color: var(--text);
-      border-radius: 18px;
-      padding: 16px 20px;
-      margin-top: 20px;
-      font-size: 14px;
-    }
-
-    .notice strong { color: var(--accent); font-weight: 800; }
-
-    .nav-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 22px;
-      position: relative;
-      z-index: 1;
-    }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 46px;
-      padding: 0 22px;
-      border-radius: 999px;
-      font-weight: 800;
-      border: 1px solid var(--border);
-      background: var(--card-soft);
-      color: var(--text);
-      font-size: 14px;
-    }
-
-    .button.primary { background: #e0e8e2; color: #0a0d0b; border-color: transparent; }
-    .button:hover { background: rgba(124, 199, 160, 0.10); text-decoration: none; }
-    .button.primary:hover { background: #f2f5f2; text-decoration: none; }
-
-    .section {
-      margin-top: 22px;
-      border: 1px solid var(--border);
-      background: rgba(13, 17, 14, 0.74);
-      box-shadow: inset 0 1px rgba(255,255,255,.08);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-radius: 24px;
-      padding: 28px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-      margin-top: 18px;
-    }
-
-    .card {
-      border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.035);
-      border-radius: 20px;
-      padding: 20px;
-    }
-
-    .icon {
-      width: 36px;
-      height: 36px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      color: var(--accent);
-      margin-bottom: 14px;
-      font-weight: 900;
-      font-size: 15px;
-    }
-
-    .toc {
-      list-style: none;
-      padding: 0;
-      margin: 0;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px 18px;
-    }
-    .toc li { margin: 0; }
-    .toc a {
-      display: block;
-      padding: 6px 0;
-      color: var(--muted-strong);
-      font-size: 14px;
-      border-bottom: 1px dashed transparent;
-    }
-    .toc a:hover { color: var(--accent); border-bottom-color: rgba(124, 199, 160, 0.35); text-decoration: none; }
-
-    footer {
-      padding: 36px 0 8px;
-      color: var(--muted);
-      font-size: 13px;
-      text-align: center;
-      border-top: 1px solid var(--border);
-      margin-top: 36px;
-    }
-    footer a { color: var(--muted-strong); margin: 0 8px; }
-    footer a:hover { color: var(--accent); }
-
-    @media (max-width: 760px) {
-      .hero { padding: 28px 22px; }
-      .section { padding: 22px; }
-      .grid { grid-template-columns: 1fr; }
-      .toc { grid-template-columns: 1fr; }
-      .topnav a:not(.cta) { display: none; }
-    }
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kept – Privacy policy</title>
+  <meta name="description" content="What you copy and edit in Kept stays on your Mac. No account, no analytics, no ads and no server.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f4f1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131715">
+  <link rel="canonical" href="https://yunusislegel-kept.github.io/kept-support/privacy.html">
+  <link rel="icon" href="./assets/kept-icon.png">
+  <link rel="apple-touch-icon" href="./assets/kept-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kept">
+  <meta property="og:title" content="Kept – Privacy policy">
+  <meta property="og:description" content="What you copy and edit in Kept stays on your Mac. No account, no analytics, no ads and no server.">
+  <meta property="og:url" content="https://yunusislegel-kept.github.io/kept-support/privacy.html">
+  <meta property="og:image" content="https://yunusislegel-kept.github.io/kept-support/assets/kept-social-preview.png">
+  <link rel="stylesheet" href="./assets/site.css">
 </head>
 <body>
-  <main class="wrap">
+  <a class="skip" href="#main">Skip to content</a>
 
-    <nav class="topbar" aria-label="Primary">
-      <a class="brand" href="./index.html">
-        <img src="./assets/KeptLogo.png" alt="Kept logo" />
-        Kept
-      </a>
-      <div class="topnav">
-        <a href="./index.html">Home</a>
-        <a href="./support.html">Support</a>
-        <a href="#contact">Contact</a>
-        <a class="cta" href="mailto:keptsupport@gmail.com">Email Us</a>
-      </div>
+  <header class="bar">
+    <a class="brand" href="./"><img src="./assets/kept-icon.png" width="36" height="36" alt="">Kept</a>
+    <nav aria-label="Main">
+      <a class="wide" href="./privacy.html" aria-current="page">Privacy</a>
+      <a class="wide" href="./support.html">Support</a>
+      <a class="button small" href="https://apps.apple.com/app/id6772479708">Download</a>
     </nav>
+  </header>
 
-    <section class="hero">
-      <img class="hero-logo" src="./assets/KeptLogo.png" alt="Kept" />
-      <span class="badge">Privacy Policy</span>
-      <h1>Your clipboard stays on your Mac.</h1>
-      <p class="lead">
-        This Privacy Policy explains how Kept handles your data. The short version:
-        the Kept app does not create accounts, run analytics, show ads, or sync clipboard
-        history to a server. The Kept developer receives personal data only when you choose
-        to send a support email. Visiting this static support site also involves the normal
-        technical processing needed to deliver a web page by GitHub Pages.
-      </p>
-      <div class="notice"><strong>Last updated:</strong> 9 August 2026</div>
-      <div class="nav-actions">
-        <a class="button primary" href="mailto:keptsupport@gmail.com">Contact Support</a>
-        <a class="button" href="./support.html">Back to Support</a>
-      </div>
-    </section>
+  <main id="main">
+    <div class="title">
+      <h1>What you copy stays on your Mac</h1>
+      <p>This is the privacy policy of Kept. In short: the app has no account, no analytics, no ads and no server. We receive personal data only when you write to us.</p>
+      <p class="note">Last updated: 26 December 2026</p>
+    </div>
 
-    <section class="section">
-      <h2>At a glance</h2>
-      <ul class="toc">
-        <li><a href="#s1">1. Who we are</a></li>
-        <li><a href="#s2">2. What the app collects</a></li>
-        <li><a href="#s3">3. Local clipboard history</a></li>
-        <li><a href="#s4">4. Network, analytics, ads, tracking</a></li>
-        <li><a href="#s5">5. Supported content types and PDF processing</a></li>
-        <li><a href="#s6">6. Sensitive content protection</a></li>
-        <li><a href="#s7">7. Protected sources and rules</a></li>
-        <li><a href="#s8">8. Backups, exports, imports</a></li>
-        <li><a href="#s9">9. Data deletion</a></li>
-        <li><a href="#s10">10. Permissions</a></li>
-        <li><a href="#s11">11. Support emails</a></li>
-        <li><a href="#s12">12. Third-party services</a></li>
-        <li><a href="#s13">13. Your rights (GDPR / CCPA)</a></li>
-        <li><a href="#s14">14. Children's privacy</a></li>
-        <li><a href="#s15">15. Changes to this policy</a></li>
-        <li><a href="#contact">16. Contact</a></li>
-      </ul>
-    </section>
-
-    <section class="section" id="s1">
+    <section class="row text" id="s1">
       <h2>1. Who we are</h2>
-      <p>
-        "Kept" refers to the macOS clipboard manager app and its developer
-        ("we", "us", "our"). This Privacy Policy applies to the Kept app for macOS and
-        the Kept support pages hosted on this site. For privacy or support questions, reach us at
-        <a href="mailto:keptsupport@gmail.com">keptsupport@gmail.com</a>.
-      </p>
+      <div>
+        <p>“Kept” means the Kept app for macOS and its developer (“we”, “us”). This policy covers the app and this website. For questions about privacy, write to <a href="mailto:keptsupport@gmail.com">keptsupport@gmail.com</a>.</p>
+      </div>
     </section>
 
-    <section class="section" id="s2">
+    <section class="row text" id="s2">
       <h2>2. What the app collects</h2>
-      <p>
-        The Kept app itself does not collect, transmit, sell, rent, or share personal data
-        with the developer. There is no account, no sign-in, no profile, no telemetry,
-        no usage analytics, and no advertising identifier.
-      </p>
-      <p>
-        The only time we ever see personal data is when you choose to email us at
-        <a href="mailto:keptsupport@gmail.com">keptsupport@gmail.com</a>. That exchange
-        is covered in <a href="#s11">Section 11 — Support emails</a>.
-      </p>
-    </section>
-
-    <section class="section" id="s3">
-      <h2>3. Local clipboard history</h2>
-      <p>
-        Kept is a local-first macOS clipboard manager. Clipboard items, boards, searches,
-        filters, capture rules, settings, pinned items, local snapshots, and backups are
-        designed to remain on your Mac. Managed PDFs, images, GIFs, supported videos,
-        editor working files, thumbnails, and exports also remain in Kept's local sandbox
-        unless you explicitly export, paste, or share them.
-      </p>
-      <div class="grid">
-        <article class="card">
-          <div class="icon">▣</div>
-          <h3>Local Library container</h3>
-          <p>Kept stores its app data locally inside the macOS Application Support / Library container. The developer has no access to this local container.</p>
-        </article>
-        <article class="card">
-          <div class="icon">⌁</div>
-          <h3>No cloud sync</h3>
-          <p>Kept does not automatically synchronize clipboard history between devices. Moving data to another Mac requires a user-controlled manual export and import.</p>
-        </article>
+      <div>
+        <p>Nothing. The app does not collect, transmit, sell, rent or share personal data. There is no account, no sign-in, no profile, no telemetry, no usage analytics and no advertising identifier.</p>
+        <p>We see personal data only if you choose to email us. <a href="#s11">Section 11</a> explains what happens then.</p>
       </div>
     </section>
 
-    <section class="section" id="s4">
-      <h2>4. Network, analytics, ads, tracking</h2>
-      <p>
-        The Kept app does not use third-party analytics SDKs, advertising SDKs, tracking
-        technologies, behavioral profiling, or cross-app/cross-site identifiers. Clipboard
-        content is not uploaded to remote servers for processing.
-      </p>
-      <div class="grid">
-        <article class="card">
-          <div class="icon">⌘</div>
-          <h3>No network access for clipboard data</h3>
-          <p>Clipboard capture, search, rules, local snapshots, and backups are designed to work on your Mac.</p>
-        </article>
-        <article class="card">
-          <div class="icon">✕</div>
-          <h3>No tracking</h3>
-          <p>Kept does not track users across apps or websites and does not share data with advertising networks.</p>
-        </article>
+    <section class="row text" id="s3">
+      <h2>3. Your clipboard history</h2>
+      <div>
+        <p>Kept saves what you copy on your Mac, in a folder that belongs to the app. Your clips, edits, pins, saved texts, searches, rules, settings, previews and backups all stay there. We have no access to it.</p>
+        <p>Something leaves this folder only when you paste, drag, share or export it yourself. Kept does not sync between devices. To move your history to another Mac, you export a file and import it there.</p>
       </div>
     </section>
 
-    <section class="section" id="s5">
-      <h2>5. Supported content types and PDF processing</h2>
-      <p>Depending on how you use the app, Kept may locally save supported clipboard content such as:</p>
-      <ul>
-        <li>Text and links</li>
-        <li>Code snippets</li>
-        <li>Images and small previews (PNG, JPEG, HEIC)</li>
-        <li>PDF clipboard items</li>
-        <li>Animated GIFs (animation preserved)</li>
-        <li>Colors copied from system color picker or design tools</li>
-        <li>Contact cards (vCard) copied by the user</li>
-        <li>Calendar events (ICS) copied by the user</li>
-        <li>Files or file references supported by macOS clipboard behavior</li>
-      </ul>
-      <p>
-        Kept uses local safety caps to avoid exhausting memory or disk space: PDFs up to
-        250&nbsp;MB, images up to 40&nbsp;MB, animated GIFs up to 12&nbsp;MB, and supported
-        videos up to 500&nbsp;MB. A file above its cap must be reduced or split before it can
-        be managed by Kept.
-      </p>
-      <div class="grid">
-        <article class="card">
-          <div class="icon">⌘</div>
-          <h3>PDF processing stays on the Mac</h3>
-          <p>Kept copies a captured PDF into its sandbox and processes pages, text, images, object edits, thumbnails, saves, and exports on device. PDF content is not uploaded to a Kept or third-party processing server.</p>
-        </article>
-        <article class="card">
-          <div class="icon">80</div>
-          <h3>Bounded large-document sessions</h3>
-          <p>For PDFs above 80 pages, PDF Studio loads the first 80 pages in one editor session and displays both loaded and total page counts. The managed original is preserved.</p>
-        </article>
-        <article class="card">
-          <div class="icon">!</div>
-          <h3>Files that cannot be opened safely</h3>
-          <p>Empty or damaged PDFs, missing managed copies, documents macOS cannot decode, and some password- or permission-protected files are refused instead of being rewritten unsafely.</p>
-        </article>
-        <article class="card">
-          <div class="icon">✓</div>
-          <h3>Unsupported edits fail closed</h3>
-          <p>Complex structures, restricted permissions, or fonts and glyphs that cannot be replaced safely may limit editing. Native PDF text editing currently focuses on Latin-based languages and simple Unicode characters when the PDF font can write them safely; complex shaping scripts are planned for a future update. Kept blocks unsafe changes and retains the original PDF layer.</p>
-        </article>
+    <section class="row text" id="s4">
+      <h2>4. Network, analytics, ads and tracking</h2>
+      <div>
+        <p>Kept does not ask macOS for network access, and it does not upload your clips for processing. The app contains no analytics, advertising or tracking code and does not follow you across apps or websites.</p>
       </div>
     </section>
 
-    <section class="section" id="s6">
-      <h2>6. Sensitive content protection</h2>
-      <p>Kept includes privacy features intended to reduce accidental exposure of sensitive clipboard items. These features run locally and can be adjusted by you.</p>
-      <div class="grid">
-        <article class="card">
-          <div class="icon">✋</div>
-          <h3>Hidden copies</h3>
-          <p>Copies marked by the source app as concealed or autogenerated (e.g. by password managers) can be skipped by default from normal views.</p>
-        </article>
-        <article class="card">
-          <div class="icon">◇</div>
-          <h3>Smart Secret Guard</h3>
-          <p>Kept can detect common secret-like patterns such as API keys, bearer tokens, JWTs, private keys, passwords, and payment card numbers, then store them in a more protected way.</p>
-        </article>
-        <article class="card">
-          <div class="icon">⏱</div>
-          <h3>Short-lived sensitive items</h3>
-          <p>Items marked as temporary or sensitive can be automatically removed after a short time, depending on your privacy settings.</p>
-        </article>
-        <article class="card">
-          <div class="icon">◌</div>
-          <h3>Private mode</h3>
-          <p>Kept can temporarily pause capture before sensitive work, so clipboard changes are not read while private mode is active.</p>
-        </article>
+    <section class="row text" id="s5">
+      <h2>5. What Kept can save, and how it handles PDFs</h2>
+      <div>
+        <p>Depending on what you copy, Kept can save:</p>
+        <ul class="points">
+          <li>text, links and code</li>
+          <li>images (such as PNG, JPEG and HEIC) and animated GIFs</li>
+          <li>videos</li>
+          <li>PDFs</li>
+          <li>colors</li>
+          <li>contact cards (vCard) and calendar events (ICS) that you copy</li>
+          <li>files and references to files</li>
+        </ul>
+        <p>To protect your memory and disk, Kept takes PDFs up to 250 MB, images up to 40 MB, animated GIFs up to 12 MB and videos up to 500 MB. Larger files have to be made smaller first.</p>
+        <p>Kept opens, reads, edits and saves PDFs on your Mac, and it recognizes the text of scanned pages there too. No PDF is uploaded, neither to us nor to anyone else. In a PDF with more than 80 pages, you can edit the first 80. Kept shows how many pages there are, and the others stay in the file unchanged.</p>
+        <p>Kept refuses empty or damaged files, files that macOS can’t read and some protected files. It blocks changes that can’t be made safely and leaves the original as it is.</p>
       </div>
     </section>
 
-    <section class="section" id="s7">
-      <h2>7. Protected sources and rules</h2>
-      <p>
-        Kept lets you exclude or protect specific source applications and websites. For
-        example, you can avoid saving content copied from password managers, private
-        messaging apps, terminal sessions, protected websites, or other sensitive sources.
-      </p>
+    <section class="row text" id="s6">
+      <h2>6. Sensitive copies</h2>
+      <div>
+        <p>These features run on your Mac, and you can change them in Kept’s settings.</p>
+        <ul class="points">
+          <li><strong>Copies marked as private.</strong> Password managers mark what you copy from them. Kept skips such copies by default.</li>
+          <li><strong>Passwords, keys and card numbers.</strong> Kept looks for common patterns, such as API keys, tokens, private keys, passwords and payment card numbers. It masks them and removes such clips after a short time.</li>
+          <li><strong>Private Mode.</strong> While it is on, Kept saves nothing you copy.</li>
+        </ul>
+      </div>
     </section>
 
-    <section class="section" id="s8">
-      <h2>8. Backups, exports, imports</h2>
-      <p>
-        Kept does not automatically export or synchronize your clipboard history. While
-        Kept is running, it can create one local snapshot per day and removes snapshots
-        older than 30 days. Those snapshots remain in Kept's local container; they are
-        never uploaded. Exports, imports, restores, pastes, and shares are user-initiated
-        actions. Restoring or importing a backup replaces the current local library after
-        confirmation, so create a fresh snapshot first if you need a fallback.
-      </p>
+    <section class="row text" id="s7">
+      <h2>7. Apps and websites you exclude</h2>
+      <div>
+        <p>You can tell Kept not to save, or to protect, what you copy from certain apps, for example a messenger or a terminal. You can do the same for links and texts that contain a certain website. Kept looks only at the copied link or text, never at your browser or the pages you open.</p>
+      </div>
     </section>
 
-    <section class="section" id="s9">
-      <h2>9. Data deletion</h2>
-      <p>
-        You can clear clipboard history, remove saved items, delete local backups, and
-        reset saved data from inside the app where available. You may also remove Kept's
-        local macOS application container (<code>~/Library/Containers/com.yunusislegel.kept</code>)
-        to delete the local library. Kept also stores a random Support ID and free editor
-        counters in Keychain; these records contain no clipboard or PDF content. To remove
-        them, use Keychain Access to delete <code>com.kept.support</code> and
-        <code>com.yunusislegel.kept.editUsage.v1</code>.
-      </p>
-      <p>
-        Deleting Kept's local library does not delete a file you explicitly exported,
-        pasted into another app, shared, or moved outside Kept. Manage those copies in
-        their destination app or folder.
-      </p>
+    <section class="row text" id="s8">
+      <h2>8. Backups, exports and imports</h2>
+      <div>
+        <p>While Kept is running, it can make one backup a day. It deletes backups that are older than 30 days. Backups stay in Kept’s folder on your Mac and are never uploaded.</p>
+        <p>Exporting, importing and restoring happen only when you do it. Restoring or importing a backup replaces the clips in the app after you confirm it. If you may want to go back, make a new backup first.</p>
+      </div>
     </section>
 
-    <section class="section" id="s10">
+    <section class="row text" id="s9">
+      <h2>9. Deleting your data</h2>
+      <div>
+        <p>In the app, you can delete single clips, your whole history and your backups. To remove the rest, delete the app and the folder <code>~/Library/Containers/com.yunusislegel.kept</code>.</p>
+        <p>Kept also keeps two small entries in the Keychain of your Mac: a random Support ID (<code>com.kept.support</code>) and a counter for free edits (<code>com.yunusislegel.kept.editUsage.v1</code>). They contain nothing you copied. You can delete them with the Keychain Access app.</p>
+        <p>Files that you exported, pasted into another app, shared or moved out of Kept are not affected. Delete them where they are.</p>
+      </div>
+    </section>
+
+    <section class="row text" id="s10">
       <h2>10. Permissions</h2>
-      <p>
-        Kept runs inside the macOS App Sandbox with the hardened runtime. The app does
-        not request access to location, camera, microphone, contacts, calendar, or
-        direct network services. It can access files you explicitly select and the
-        Downloads folder as needed to import, export, or manage files you choose.
-        Anything saved in Kept comes from your clipboard actions and from macOS clipboard
-        behavior. Opening this support site or composing an email is an explicit user
-        action handled by your browser or mail app. Apple separately handles App Store purchases.
-      </p>
-      <div class="grid">
-        <article class="card">
-          <div class="icon">⌘V</div>
-          <h3>Optional Accessibility permission for direct paste</h3>
-          <p>Kept asks macOS for Accessibility permission only when you choose direct paste from the quick panel. It uses that permission to send the paste shortcut to the selected target app. If you do not allow it, you can still copy an item from Kept and paste it yourself.</p>
-        </article>
-        <article class="card">
-          <div class="icon">⌨</div>
-          <h3>No keystroke or screen recording</h3>
-          <p>Kept does not record typed content, capture your screen, or read your camera or microphone. Its global shortcut handling checks only the shortcut needed to open Kept; no typed content is stored as a result.</p>
-        </article>
+      <div>
+        <p>Kept runs in the App Sandbox of macOS. It does not ask for your location, camera, microphone, contacts or calendar, and it does not capture your screen. It can use files that you select and your Downloads folder, so that you can import, export and save.</p>
+        <p><strong>Accessibility is optional.</strong> macOS asks for it only when you want Kept to paste for you, because Kept then presses ⌘V, or types, in the app you chose. Without it, you press ⌘V yourself and everything else works.</p>
+        <p><strong>Reading the clipboard.</strong> Newer versions of macOS may ask whether Kept may read what you copy in other apps. Kept needs this to save your copies.</p>
+        <p>Kept does not record what you type. It reacts only to its own keyboard shortcuts. Links to this website and support emails open in your browser or mail app when you click them.</p>
       </div>
     </section>
 
-    <section class="section" id="s11">
+    <section class="row text" id="s11">
       <h2>11. Support emails</h2>
-      <p>
-        When you write to <a href="mailto:keptsupport@gmail.com">keptsupport@gmail.com</a>
-        — for support, bug reports, feedback, or questions — that email arrives in a Gmail
-        inbox operated by the Kept team. As with any email exchange, we receive:
-      </p>
-      <ul>
-        <li>The email address you send from.</li>
-        <li>The subject line and message body, including any attachments you choose to add.</li>
-        <li>Standard email metadata (timestamps, message IDs) added by your email provider.</li>
-      </ul>
-      <p>
-        We use this information solely to read your message, reply to you, and improve
-        Kept based on what we learn. We do not sell support emails, do not feed them
-        into advertising systems, and do not share them with third parties except where
-        legally required.
-      </p>
-      <div class="grid">
-        <article class="card">
-          <div class="icon">⌗</div>
-          <h3>Where it lives</h3>
-          <p>Emails are stored in Gmail and processed by Google as our email host. Google's privacy and security practices apply to that storage in addition to ours.</p>
-        </article>
-        <article class="card">
-          <div class="icon">⏱</div>
-          <h3>How long we keep it</h3>
-          <p>We keep support emails as long as it is reasonably useful to provide ongoing support, fix related bugs, or maintain a record of the conversation. You can ask us to delete your email thread at any time.</p>
-        </article>
-        <article class="card">
-          <div class="icon">⚖</div>
-          <h3>Legal basis (EU / UK)</h3>
-          <p>We rely on our legitimate interest in answering support requests and improving the product, and on your consent — implied by you choosing to email us. You can withdraw consent by asking us to stop processing or delete the thread.</p>
-        </article>
-        <article class="card">
-          <div class="icon">🛈</div>
-          <h3>Please avoid sensitive data</h3>
-          <p>Please do not include passwords, API keys, payment card numbers, or other secrets in support emails. If you do, we will only use them to reproduce the issue you reported and will delete them when the issue is resolved.</p>
-        </article>
+      <div>
+        <p>When you write to <a href="mailto:keptsupport@gmail.com">keptsupport@gmail.com</a>, your email arrives in a Gmail inbox that we run. We then receive:</p>
+        <ul class="points">
+          <li>the address you write from</li>
+          <li>the subject, your message and any attachments you add</li>
+          <li>the usual technical data of an email, such as the time and message ID</li>
+        </ul>
+        <p>Contact Support in the app opens a draft in your mail app. It contains a random Support ID, the versions of Kept and macOS and your language. You see all of it before you send it, and Kept never attaches clips, PDFs, screenshots or logs.</p>
+        <p>We use your email only to read it, to answer you and to improve Kept. We don’t sell it, don’t use it for advertising and don’t share it with third parties unless the law requires it.</p>
+        <h3>Where emails are stored</h3>
+        <p>In Gmail. Google processes them as our email host, so Google’s privacy and security practices apply there too.</p>
+        <h3>How long we keep them</h3>
+        <p>As long as they are reasonably useful to help you, to fix related bugs or to keep a record of the conversation. You can ask us to delete your emails at any time.</p>
+        <h3>Legal basis (EU and UK)</h3>
+        <p>Our legitimate interest in answering you and improving the product, and your consent, which you give by writing to us. You can withdraw it by asking us to stop processing or to delete your emails.</p>
+        <h3>Please leave out secrets</h3>
+        <p>Don’t send passwords, API keys or card numbers. If you do, we use them only to look into the problem you reported and delete them once it is solved.</p>
       </div>
     </section>
 
-    <section class="section" id="s12">
+    <section class="row text" id="s12">
       <h2>12. Third-party services</h2>
-      <p>
-        The Kept app does not send clipboard history or personal data to third-party
-        analytics, advertising, tracking, or cloud-processing services. This static support
-        site contains no Kept analytics, advertising pixels, or contact form. GitHub Pages
-        hosts the site and may process technical request data such as IP address, browser,
-        and standard server logs under <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub's Privacy Statement</a>.
-        Support email is received in Gmail and processed by Google under
-        <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.
-        These providers do not receive clipboard or PDF content from the Kept app.
-        Support emails include a locally generated Support ID plus app version, macOS version,
-        and language when you choose to compose the message; no clipboard or PDF file is
-        attached automatically. App Store purchases are processed by Apple under
-        <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>.
-      </p>
+      <div>
+        <p>The app sends neither your clipboard history nor personal data to analytics, advertising, tracking or cloud services.</p>
+        <ul class="points">
+          <li>This website is hosted on GitHub Pages. GitHub may process technical data of your visit, such as your IP address and browser, under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">Privacy Statement</a>. We added no analytics, no advertising pixels and no contact form.</li>
+          <li>Support emails are received in Gmail and processed by Google under its <a href="https://policies.google.com/privacy">Privacy Policy</a>.</li>
+          <li>App Store purchases are processed by Apple under its <a href="https://www.apple.com/legal/privacy/">Privacy Policy</a>.</li>
+        </ul>
+        <p>None of them receives clips or PDFs from the app.</p>
+      </div>
     </section>
 
-    <section class="section" id="s13">
-      <h2>13. Your rights (GDPR / CCPA)</h2>
-      <p>
-        Because the Kept app does not collect personal data, most data-subject rights
-        apply only to information you sent us via email. If you are a resident of the
-        EU, UK, EEA, California, or another jurisdiction with comparable rights, you can:
-      </p>
-      <ul>
-        <li>Ask what personal data we hold about you (access).</li>
-        <li>Ask us to correct or update it (rectification).</li>
-        <li>Ask us to delete your support thread and any attachments (erasure).</li>
-        <li>Ask us to stop processing your data (restriction / objection).</li>
-        <li>Ask for a copy of your support thread (portability).</li>
-      </ul>
-      <p>
-        To exercise any of these rights, write to
-        <a href="mailto:keptsupport@gmail.com">keptsupport@gmail.com</a>. We aim to reply
-        within 30 days. You also have the right to complain to your local data protection
-        authority.
-      </p>
+    <section class="row text" id="s13">
+      <h2>13. Your rights (GDPR and CCPA)</h2>
+      <div>
+        <p>The app does not collect personal data, so most of these rights concern what you sent us by email. If you live in the EU, the EEA, the UK, California or another place with similar rights, you can ask us:</p>
+        <ul class="points">
+          <li>what personal data we have about you (access)</li>
+          <li>to correct it (rectification)</li>
+          <li>to delete your emails and attachments (erasure)</li>
+          <li>to stop processing your data (restriction and objection)</li>
+          <li>for a copy of your emails (portability)</li>
+        </ul>
+        <p>Write to <a href="mailto:keptsupport@gmail.com">keptsupport@gmail.com</a>. We aim to answer within 30 days. You also have the right to complain to your local data protection authority.</p>
+      </div>
     </section>
 
-    <section class="section" id="s14">
-      <h2>14. Children's privacy</h2>
-      <p>
-        Kept is not directed at children under 13 and is not intended for use by them.
-        We do not knowingly collect personal information from children. If you believe
-        a child has sent us personal data via email, contact us and we will delete it.
-      </p>
+    <section class="row text" id="s14">
+      <h2>14. Children</h2>
+      <div>
+        <p>Kept is not directed at children under 13, and we do not knowingly collect personal data from them. If you think that a child has sent us personal data by email, tell us and we will delete it.</p>
+      </div>
     </section>
 
-    <section class="section" id="s15">
+    <section class="row text" id="s15">
       <h2>15. Changes to this policy</h2>
-      <p>
-        This Privacy Policy may be updated if Kept's features or data handling practices
-        change. The latest version will always be available at this URL, and the
-        "Last updated" date at the top of the page will reflect the most recent revision.
-      </p>
+      <div>
+        <p>We may update this policy when Kept or the way it handles data changes. The latest version is always at this address, and the date at the top shows when it was last changed.</p>
+      </div>
     </section>
 
-    <section class="section" id="contact">
+    <section class="row text" id="contact">
       <h2>16. Contact</h2>
-      <p>
-        If you have questions about this Privacy Policy, need support, or want to
-        exercise your data rights, please reach us at:
-        <a href="mailto:keptsupport@gmail.com">keptsupport@gmail.com</a>.
-      </p>
+      <div>
+        <p>Questions about this policy or your data: <a href="mailto:keptsupport@gmail.com">keptsupport@gmail.com</a>. For help with the app, see <a href="./support.html">Support</a>.</p>
+      </div>
     </section>
-
-    <footer>
-      © 2026 Kept. All rights reserved.
-      <br />
-      <a href="./index.html">Home</a> ·
-      <a href="./support.html">Support</a> ·
-      <a href="./privacy.html">Privacy Policy</a> ·
-      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Apple Standard EULA</a> ·
-      <a href="mailto:keptsupport@gmail.com">Contact</a>
-    </footer>
   </main>
+
+  <footer>
+    <nav aria-label="More">
+      <a href="./privacy.html">Privacy</a>
+      <a href="./support.html">Support</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Terms of Use</a>
+      <a href="mailto:keptsupport@gmail.com">Contact</a>
+    </nav>
+    <p>© 2026 Kept</p>
+  </footer>
 </body>
 </html>

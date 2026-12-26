@@ -1,848 +1,508 @@
+// Every text on the landing page. The words match the app and its App Store
+// page, so change them there too.
 export const locales = {
   en: {
     meta: {
-      title: "Kept — Edit What You Copy on Mac",
-      description: "A local-first clipboard manager for Mac. Edit copied text, screenshots, images, videos, and supported PDFs before you paste or share."
+      title: "Kept – PDF editor and clipboard history for Mac",
+      description: "Click a line in a PDF and type. Sign and annotate PDFs, mark up screenshots, trim videos and find everything you copied. It all stays on your Mac."
     },
-    a11y: {
-      skip: "Skip to content",
-      javascript: "JavaScript is required for the interactive Kept Flow demo."
-    },
-    nav: {
-      aria: "Main navigation",
-      features: "Studios",
-      workflow: "How it works",
-      privacy: "Privacy",
-      support: "Support",
-      language: "Choose language",
-      download: "View on App Store",
-      menu: "Open navigation menu"
-    },
+    nav: { label: "Main", skip: "Skip to content", privacy: "Privacy", support: "Support", language: "Language", download: "Download" },
     hero: {
-      eyebrow: "Clipboard, rethought.",
-      titleStart: "Edit what you copy.",
-      titleEmphasis: "Paste it where it belongs.",
-      description: "Kept saves your clipboard on your Mac and lets you edit text, screenshots, images, videos, and supported PDFs before you paste, export, or share—without opening another app.",
-      primary: "View on the Mac App Store",
-      secondary: "Try the Kept Flow",
-      note: "No account. No cloud. Your content stays on your Mac."
+      title: "Click a line in a PDF and type",
+      text: "Kept is a PDF editor and a clipboard history in one Mac app. Fix what you copied, then paste it where you need it.",
+      button: "Get it on the Mac App Store",
+      note: "Free to start. Needs macOS 13 or later.",
+      alt: "An invoice open in Kept. The cursor is in the total, which has just been changed."
     },
-    flow: {
-      kicker: "Kept Flow",
-      sourcesAria: "Choose something you copied",
-      text: "Text",
-      image: "Screenshot",
-      video: "Video",
-      pdf: "Supported PDF",
-      dropAria: "Place the selected item in Kept",
-      editor: "Kept Editor",
-      idle: "Waiting",
-      picked: "Selected",
-      edited: "Edited",
-      complete: "Ready to paste",
-      progressAria: "Kept Flow progress",
-      stepChoose: "Choose",
-      stepEdit: "Edit",
-      stepFinish: "Paste",
-      instruction: "Pick a card or drag it into Kept.",
-      actionsAria: "Editing actions",
-      edit: "Make a quick edit",
-      paste: "Paste anywhere",
-      reset: "Start again",
-      hint: "Try it: choose a copied item, edit it, then paste.",
+    pdf: {
+      title: "What you can do with a PDF",
+      items: [
+        ["Edit the text", "Kept matches the font, the size and the color. Undo every step with ⌘Z."],
+        ["Sign and mark up", "Add a signature, highlights, drawings, arrows, pictures and your own text."],
+        ["Move pictures", "Move, replace or remove the pictures and logos on a page."],
+        ["Read a scan", "Recognize the text on a scanned page. It happens on your Mac."]
+      ]
     },
-    proof: {
-      aria: "The Kept workflow",
-      copyTitle: "Copy",
-      copyBody: "Anything useful",
-      editTitle: "Edit",
-      editBody: "Right in Kept",
-      pasteTitle: "Paste or share",
-      pasteBody: "Where you need it",
-      local: "Stored locally on your Mac"
+    library: {
+      title: "Everything you copied, in one place",
+      text: "Text, links, code, colors, pictures, PDFs, videos and files. See what is in a clip before you paste it, and pin what you need often.",
+      alt: "The Kept window: types on the left, copies in the middle, the chosen picture on the right."
     },
-    studios: {
-      eyebrow: "Four practical editors",
-      title: "One clipboard. Fewer detours.",
-      description: "Open the editor that matches what you copied, make the small change you need, and continue working.",
-      textTitle: "Clean up text",
-      textBody: "Rewrite, format, and reuse copied text without breaking your flow.",
-      imageTitle: "Fix a screenshot",
-      imageBody: "Crop, annotate, add text, and share screenshots or images in a few clicks.",
-      videoTitle: "Trim a video",
-      videoBody: "Cut, crop, and add timed text or shapes before you send it.",
-      pdfTitle: "Edit a supported PDF",
-      pdfBody: "Update supported text and objects, or add text, images, signatures, highlights, and shapes. Manage pages in the same editor."
+    panel: {
+      title: "Find it without the mouse",
+      text: "Press ⌘⇧V in any app, type a word and press Return. You can also line up several clips and paste them in order.",
+      alt: "The Quick Panel with the word “invoice” typed in and the invoice in the preview."
     },
-    workflow: {
-      eyebrow: "Stay in the task",
-      title: "The missing step between copy and paste.",
-      description: "Kept turns clipboard history into a working space, so a quick correction does not become a trip through three other apps.",
-      step1Title: "Copy as usual",
-      step1Body: "Kept keeps text, links, code, colors, images, videos, PDFs, files, contacts, and events searchable on your Mac.",
-      step2Title: "Make the change",
-      step2Body: "Open the matching editor from Kept or the Quick Panel. Adjust only what needs adjusting.",
-      step3Title: "Paste, export, or share",
-      step3Body: "Send the result where it belongs, or keep an edited copy without losing the original."
+    image: {
+      title: "Arrows, numbers and blur",
+      text: "Crop a screenshot, point at what matters and blur what nobody should see. The result is on your clipboard, and the original stays.",
+      alt: "A screenshot with numbers, an arrow and blurred addresses."
     },
-    media: {
-      eyebrow: "Real app, real workflow",
-      title: "See the interruption disappear.",
-      description: "Watch Kept handle screenshots, videos, and supported PDFs from copy to final share.",
-      videoAria: "Kept product demonstration video",
-      fallbackTitle: "The Kept Flow is ready above",
-      fallbackBody: "Use the interactive preview while the product film loads."
+    video: {
+      title: "Trim a video, point things out",
+      text: "Shorten it, crop it, and put arrows, text or blur exactly where they are needed.",
+      alt: "A video of a lake with a title and an arrow. Below it, the part that stays is marked."
     },
     privacy: {
-      eyebrow: "Local by design",
-      title: "Your clipboard stays yours.",
-      description: "Kept is built for work that should remain on your Mac. Your clipboard content is not sent to a Kept cloud service.",
-      point1: "No account or sign-in",
-      point2: "No cloud sync for clipboard content",
-      point3: "Optional Accessibility access only for direct paste",
-      read: "Read the privacy policy"
+      title: "Everything stays on your Mac",
+      points: [
+        "No account, no cloud, no tracking.",
+        "What password managers mark as private is not saved.",
+        "Passwords, keys and card numbers are masked before a copy is saved.",
+        "Kept works without special permissions. macOS asks only if you want Kept to press ⌘V for you."
+      ],
+      link: "Read the privacy policy"
     },
-    cta: {
-      eyebrow: "Copy. Edit. Keep moving.",
-      title: "Put the useful part of copy and paste in one place.",
-      description: "Try Kept on your Mac, then unlock every editor with one lifetime purchase if it fits your workflow.",
-      primary: "Get Kept on the Mac App Store",
-      secondary: "Visit support",
-      note: "Free to try. One-time lifetime unlock available."
+    plans: {
+      title: "Start free, buy Pro once",
+      free: "Free",
+      freeItems: ["The latest 25 clips", "Search, Sessions and all six themes", "3 pins and 1 saved text", "3 saved edits each for PDFs, images and videos"],
+      pro: "Kept Pro, no subscription",
+      proItems: ["History without a limit", "Unlimited pins, edits and saved texts", "Filters by type and Private Mode", "Up to 100 rules for apps and websites"]
     },
-    footer: {
-      tagline: "A local-first clipboard and editing workspace for Mac.",
-      privacy: "Privacy",
-      support: "Support",
-      eula: "Terms",
-      contact: "Contact",
-      made: "Independently made in Türkiye"
-    }
+    questions: {
+      title: "Questions",
+      items: [
+        ["Can Kept edit every PDF?", "No. Some PDFs are protected or signed, others are built in a way that can’t be changed without damage. Kept tells you so and leaves those parts alone. PDFs can be up to 250 MB, and in a long one you can edit the first 80 pages."],
+        ["Does Kept upload what I copy?", "No. Everything you copy and edit stays on your Mac. Kept has no server and no account. Your browser or mail app opens only when you click a link to our website or to support, and clips are never attached. Apple handles purchases."],
+        ["Can Kept paste for me?", "Yes, if you want it to. Choosing a clip copies it, and you press ⌘V where you need it. Turn on Paste automatically and Kept presses ⌘V for you. macOS allows that only with your permission and asks once. Everything else works without it."],
+        ["What happens to the original when I edit?", "It stays. Done saves your edit as a new clip, copies it and closes the editor. To change the original instead, choose Replace Original from the menu next to Done."],
+        ["Can I move my history to another Mac?", "Yes. Export all clips in Settings → Backups, move the file with AirDrop or a drive, and import it on the other Mac. Free imports the latest 25 clips, Pro all of them."]
+      ]
+    },
+    end: { title: "Copy it. Fix it. Paste it." },
+    footer: { label: "More", terms: "Terms of Use", contact: "Contact" }
   },
-
   tr: {
     meta: {
-      title: "Kept — Mac'te Kopyaladığını Düzenle",
-      description: "Mac için yerel öncelikli pano yöneticisi. Kopyalanan metinleri, ekran görüntülerini, görselleri, videoları ve desteklenen PDF'leri yapıştırmadan veya paylaşmadan önce düzenle."
+      title: "Kept – Mac için PDF düzenleyici ve pano geçmişi",
+      description: "PDF’te bir satıra tıklayıp yazın. PDF imzalayın, ekran görüntüsüne ok koyun, video kısaltın, kopyaladığınız her şeyi bulun. Hepsi Mac’inizde kalır."
     },
-    a11y: {
-      skip: "İçeriğe geç",
-      javascript: "Etkileşimli Kept Akışı demosu için JavaScript gereklidir."
-    },
-    nav: {
-      aria: "Ana menü",
-      features: "Stüdyolar",
-      workflow: "Nasıl çalışır",
-      privacy: "Gizlilik",
-      support: "Destek",
-      language: "Dil seç",
-      download: "App Store'da Gör",
-      menu: "Gezinme menüsünü aç"
-    },
+    nav: { label: "Ana menü", skip: "İçeriğe geç", privacy: "Gizlilik", support: "Destek", language: "Dil", download: "İndir" },
     hero: {
-      eyebrow: "Pano, yeniden düşünüldü.",
-      titleStart: "Kopyaladığını düzenle.",
-      titleEmphasis: "Gereken yere yapıştır.",
-      description: "Kept, pano geçmişini Mac'inde saklar; metinleri, ekran görüntülerini, görselleri, videoları ve desteklenen PDF'leri başka bir uygulama açmadan yapıştırmadan, dışa aktarmadan veya paylaşmadan önce düzenlemeni sağlar.",
-      primary: "Mac App Store'da Gör",
-      secondary: "Kept Akışını Dene",
-      note: "Hesap yok. Bulut yok. İçeriklerin Mac'inde kalır."
+      title: "PDF’te bir satıra tıklayın ve yazın",
+      text: "Kept, PDF düzenleyiciyle pano geçmişini tek Mac uygulamasında birleştirir. Kopyaladığınızı düzeltin, sonra istediğiniz yere yapıştırın.",
+      button: "Mac App Store’dan indirin",
+      note: "Ücretsiz başlayın. macOS 13 veya sonrası gerekir.",
+      alt: "Kept’te açık bir fatura. İmleç, az önce değiştirilen toplamda duruyor."
     },
-    flow: {
-      kicker: "Kept Akışı",
-      sourcesAria: "Kopyaladığın bir içeriği seç",
-      text: "Metin",
-      image: "Ekran görüntüsü",
-      video: "Video",
-      pdf: "Desteklenen PDF",
-      dropAria: "Seçili içeriği Kept'e yerleştir",
-      editor: "Kept Düzenleyici",
-      idle: "Bekliyor",
-      picked: "Seçildi",
-      edited: "Düzenlendi",
-      complete: "Yapıştırmaya hazır",
-      progressAria: "Kept Akışı ilerlemesi",
-      stepChoose: "Seç",
-      stepEdit: "Düzenle",
-      stepFinish: "Yapıştır",
-      instruction: "Bir kart seç veya Kept'in içine sürükle.",
-      actionsAria: "Düzenleme işlemleri",
-      edit: "Hızlıca düzenle",
-      paste: "İstediğin yere yapıştır",
-      reset: "Baştan başla",
-      hint: "Dene: Kopyalanmış bir içerik seç, düzenle ve yapıştır."
+    pdf: {
+      title: "PDF ile neler yapabilirsiniz",
+      items: [
+        ["Yazıyı düzenleyin", "Kept yazı tipini, boyutu ve rengi uydurur. Her adımı ⌘Z ile geri alın."],
+        ["İmzalayın, işaretleyin", "İmza, vurgu, çizim, ok, görsel ve kendi yazınızı ekleyin."],
+        ["Görselleri taşıyın", "Sayfadaki görselleri ve logoları taşıyın, değiştirin ya da kaldırın."],
+        ["Taranmış sayfayı okutun", "Taranmış sayfadaki metni tanıyın. Bu işlem Mac’inizde yapılır."]
+      ]
     },
-    proof: {
-      aria: "Kept çalışma akışı",
-      copyTitle: "Kopyala",
-      copyBody: "İşine yarayan her şeyi",
-      editTitle: "Düzenle",
-      editBody: "Doğrudan Kept'te",
-      pasteTitle: "Yapıştır veya paylaş",
-      pasteBody: "İhtiyacın olan yerde",
-      local: "Mac'inde yerel olarak saklanır"
+    library: {
+      title: "Kopyaladığınız her şey tek yerde",
+      text: "Metin, bağlantı, kod, renk, görsel, PDF, video ve dosyalar. Yapıştırmadan önce içinde ne olduğunu görün, sık kullandıklarınızı sabitleyin.",
+      alt: "Kept penceresi: solda türler, ortada kopyalar, sağda seçilen görsel."
     },
-    studios: {
-      eyebrow: "Dört kullanışlı düzenleyici",
-      title: "Tek pano. Daha az dolambaç.",
-      description: "Kopyaladığın içeriğe uygun düzenleyiciyi aç, gereken küçük değişikliği yap ve işine devam et.",
-      textTitle: "Metni düzenle",
-      textBody: "Kopyaladığın metni akışını bozmadan yeniden yaz, biçimlendir ve tekrar kullan.",
-      imageTitle: "Ekran görüntüsünü düzelt",
-      imageBody: "Ekran görüntülerini ve görselleri kırp, işaretle, metin ekle ve birkaç tıkla paylaş.",
-      videoTitle: "Videoyu kırp",
-      videoBody: "Göndermeden önce videoyu kes, kadrajını düzenle, zamanlanmış metin veya şekil ekle.",
-      pdfTitle: "Desteklenen PDF'yi düzenle",
-      pdfBody: "Desteklenen metin ve nesneleri değiştir; metin, görsel, imza, vurgu ve şekil ekle. Sayfaları aynı düzenleyicide yönet."
+    panel: {
+      title: "Fareye uzanmadan bulun",
+      text: "Herhangi bir uygulamada ⌘⇧V’ye basın, bir kelime yazın, Return’e basın. Birkaç öğeyi sıraya koyup arka arkaya da yapıştırabilirsiniz.",
+      alt: "Hızlı Panel. Aramaya “fatura” yazılmış, önizlemede fatura görünüyor."
     },
-    workflow: {
-      eyebrow: "Yaptığın işten kopma",
-      title: "Kopyalama ile yapıştırma arasındaki eksik adım.",
-      description: "Kept, pano geçmişini bir çalışma alanına dönüştürür; böylece küçük bir düzeltme için üç farklı uygulama açman gerekmez.",
-      step1Title: "Her zamanki gibi kopyala",
-      step1Body: "Kept; metinleri, bağlantıları, kodları, renkleri, görselleri, videoları, PDF'leri, dosyaları, kişileri ve etkinlikleri Mac'inde aranabilir tutar.",
-      step2Title: "Değişikliği yap",
-      step2Body: "Kept'ten veya Hızlı Panel'den uygun düzenleyiciyi aç. Yalnızca gereken kısmı değiştir.",
-      step3Title: "Yapıştır, dışa aktar veya paylaş",
-      step3Body: "Sonucu gereken yere gönder ya da orijinali kaybetmeden düzenlenmiş bir kopya sakla."
+    image: {
+      title: "Oklar, numaralar, bulanıklaştırma",
+      text: "Ekran görüntüsünü kırpın, önemli yeri gösterin, kimsenin görmemesi gerekeni bulanıklaştırın. Sonuç panonuzdadır, orijinali kalır.",
+      alt: "Üzerinde numaralar, bir ok ve bulanıklaştırılmış adresler olan ekran görüntüsü."
     },
-    media: {
-      eyebrow: "Gerçek uygulama, gerçek akış",
-      title: "Aradaki uygulamaları çıkar.",
-      description: "Kept'in ekran görüntülerini, videoları ve desteklenen PDF'leri kopyalamadan son paylaşıma kadar nasıl işlediğini izle.",
-      videoAria: "Kept ürün tanıtım videosu",
-      fallbackTitle: "Kept Akışı yukarıda hazır",
-      fallbackBody: "Ürün videosu yüklenirken etkileşimli önizlemeyi kullan."
+    video: {
+      title: "Videoyu kısaltın, önemli yeri gösterin",
+      text: "Kısaltın, kırpın; oku, yazıyı ya da bulanıklığı tam gereken yere koyun.",
+      alt: "Üzerinde başlık ve ok olan bir göl videosu. Altında kalacak bölüm işaretli."
     },
     privacy: {
-      eyebrow: "Tasarımı gereği yerel",
-      title: "Panon yalnızca sana ait.",
-      description: "Kept, Mac'inde kalması gereken işler için tasarlandı. Pano içeriğin Kept'e ait bir bulut hizmetine gönderilmez.",
-      point1: "Hesap veya giriş gerekmez",
-      point2: "Pano içerikleri için bulut eşzamanlama yoktur",
-      point3: "Erişilebilirlik izni isteğe bağlıdır ve yalnızca doğrudan yapıştırma için kullanılır",
-      read: "Gizlilik politikasını oku"
+      title: "Her şey Mac’inizde kalır",
+      points: [
+        "Hesap yok, bulut yok, izleme yok.",
+        "Parola yöneticilerinin gizli işaretlediği kopyalar kaydedilmez.",
+        "Parolalar, anahtarlar ve kart numaraları kaydedilmeden önce gizlenir.",
+        "Kept özel izin olmadan çalışır. macOS yalnızca ⌘V’ye sizin yerinize Kept’in basmasını isterseniz sorar."
+      ],
+      link: "Gizlilik politikasını okuyun (İngilizce)"
     },
-    cta: {
-      eyebrow: "Kopyala. Düzenle. Devam et.",
-      title: "Kopyalama ve yapıştırmanın işe yarayan kısmını tek yerde tut.",
-      description: "Kept'i Mac'inde dene; çalışma biçimine uyarsa tüm düzenleyicileri tek seferlik ömür boyu satın alımla aç.",
-      primary: "Kept'i Mac App Store'dan İndir",
-      secondary: "Desteğe git",
-      note: "Ücretsiz deneyebilirsin. Tek seferlik ömür boyu kilit açma seçeneği vardır."
+    plans: {
+      title: "Ücretsiz başlayın, Pro’yu bir kez alın",
+      free: "Ücretsiz",
+      freeItems: ["Son 25 öğe", "Arama, Oturumlar ve altı temanın hepsi", "3 sabitleme ve 1 kayıtlı metin", "PDF, görsel ve video için 3’er kayıt"],
+      pro: "Kept Pro, abonelik değil",
+      proItems: ["Sınırsız geçmiş", "Sınırsız sabitleme, düzenleme ve kayıtlı metin", "Türe göre filtreleme ve Özel Mod", "Uygulamalar ve siteler için 100’e kadar kural"]
     },
-    footer: {
-      tagline: "Mac için yerel öncelikli pano ve düzenleme çalışma alanı.",
-      privacy: "Gizlilik",
-      support: "Destek",
-      eula: "Koşullar",
-      contact: "İletişim",
-      made: "Türkiye'de bağımsız olarak geliştirildi"
-    }
+    questions: {
+      title: "Sorular",
+      items: [
+        ["Kept her PDF’i düzenleyebilir mi?", "Hayır. Bazı PDF’ler korumalı ya da imzalıdır, bazıları da zarar görmeden değiştirilemeyecek biçimde hazırlanmıştır. Kept bunu size söyler ve o bölümlere dokunmaz. PDF’ler 250 MB’a kadar olabilir; uzun bir PDF’in ilk 80 sayfasını düzenleyebilirsiniz."],
+        ["Kept kopyaladıklarımı bir yere yükler mi?", "Hayır. Kopyaladığınız ve düzenlediğiniz her şey Mac’inizde kalır. Kept’in sunucusu da hesabı da yoktur. Tarayıcınız ya da e-posta uygulamanız yalnızca sitemize veya desteğe giden bir bağlantıya tıkladığınızda açılır; öğeleriniz asla eklenmez. Satın alma işlemlerini Apple yürütür."],
+        ["Kept benim yerime yapıştırabilir mi?", "Evet, isterseniz. Seçtiğiniz öğe kopyalanır, siz gereken yerde ⌘V’ye basarsınız. “Otomatik yapıştır”ı açarsanız ⌘V’ye sizin yerinize Kept basar. macOS buna yalnızca izninizle olanak tanır ve bir kez sorar. Geri kalan her şey bu izin olmadan da çalışır."],
+        ["Düzenleyince orijinaline ne olur?", "Olduğu gibi kalır. “Tamam” düzenlemenizi yeni bir öğe olarak kaydeder, kopyalar ve düzenleyiciyi kapatır. Orijinali değiştirmek isterseniz “Tamam”ın yanındaki menüden “Orijinali Değiştir”i seçin."],
+        ["Geçmişimi başka bir Mac’e taşıyabilir miyim?", "Evet. Ayarlar → Yedekler’den bütün öğeleri dışa aktarın, dosyayı AirDrop ya da bir diskle taşıyın ve diğer Mac’te içe aktarın. Ücretsiz sürüm son 25 öğeyi, Pro hepsini alır."]
+      ]
+    },
+    end: { title: "Kopyalayın. Düzeltin. Yapıştırın." },
+    footer: { label: "Diğer", terms: "Kullanım Koşulları", contact: "İletişim" }
   },
-
   de: {
     meta: {
-      title: "Kept — Kopiertes auf dem Mac bearbeiten",
-      description: "Ein lokaler Zwischenablage-Manager für den Mac. Bearbeite kopierte Texte, Screenshots, Bilder, Videos und unterstützte PDFs vor dem Einfügen oder Teilen."
+      title: "Kept – PDF-Editor und Zwischenablage-Verlauf für den Mac",
+      description: "Zeile im PDF anklicken und tippen. PDFs signieren, Bildschirmfotos beschriften, Videos kürzen und alles Kopierte wiederfinden. Alles bleibt auf Ihrem Mac."
     },
-    a11y: {
-      skip: "Zum Inhalt springen",
-      javascript: "Für die interaktive Kept-Flow-Demo ist JavaScript erforderlich."
-    },
-    nav: {
-      aria: "Hauptnavigation",
-      features: "Editoren",
-      workflow: "So funktioniert es",
-      privacy: "Datenschutz",
-      support: "Support",
-      language: "Sprache auswählen",
-      download: "Im App Store ansehen",
-      menu: "Navigationsmenü öffnen"
-    },
+    nav: { label: "Hauptmenü", skip: "Zum Inhalt", privacy: "Datenschutz", support: "Support", language: "Sprache", download: "Laden" },
     hero: {
-      eyebrow: "Zwischenablage, neu gedacht.",
-      titleStart: "Bearbeite, was du kopierst.",
-      titleEmphasis: "Füge es dort ein, wo es hingehört.",
-      description: "Kept speichert deine Zwischenablage lokal auf deinem Mac und lässt dich Text, Screenshots, Bilder, Videos und unterstützte PDFs vor dem Einfügen, Exportieren oder Teilen bearbeiten – ohne eine weitere App zu öffnen.",
-      primary: "Im Mac App Store ansehen",
-      secondary: "Kept Flow ausprobieren",
-      note: "Kein Konto. Keine Cloud. Deine Inhalte bleiben auf deinem Mac."
+      title: "Zeile im PDF anklicken und tippen",
+      text: "Kept ist PDF-Editor und Zwischenablage-Verlauf in einer Mac-App. Korrigieren Sie, was Sie kopiert haben, und fügen Sie es ein, wo Sie es brauchen.",
+      button: "Im Mac App Store laden",
+      note: "Gratis starten. Ab macOS 13.",
+      alt: "Eine Rechnung in Kept. Die Schreibmarke steht in der Summe, die gerade geändert wurde."
     },
-    flow: {
-      kicker: "Kept Flow",
-      sourcesAria: "Wähle einen kopierten Inhalt aus",
-      text: "Text",
-      image: "Screenshot",
-      video: "Video",
-      pdf: "Unterstütztes PDF",
-      dropAria: "Ausgewählten Inhalt in Kept ablegen",
-      editor: "Kept-Editor",
-      idle: "Bereit",
-      picked: "Ausgewählt",
-      edited: "Bearbeitet",
-      complete: "Bereit zum Einfügen",
-      progressAria: "Fortschritt im Kept Flow",
-      stepChoose: "Wählen",
-      stepEdit: "Bearbeiten",
-      stepFinish: "Einfügen",
-      instruction: "Wähle eine Karte oder ziehe sie in Kept.",
-      actionsAria: "Bearbeitungsaktionen",
-      edit: "Schnell bearbeiten",
-      paste: "Überall einfügen",
-      reset: "Neu beginnen",
-      hint: "Probiere es aus: Inhalt wählen, bearbeiten und einfügen."
+    pdf: {
+      title: "Was Sie mit einem PDF machen können",
+      items: [
+        ["Text bearbeiten", "Kept passt Schrift, Größe und Farbe an. Jeder Schritt lässt sich mit ⌘Z widerrufen."],
+        ["Signieren und markieren", "Unterschrift, Markierungen, Zeichnungen, Pfeile, Bilder und eigenen Text hinzufügen."],
+        ["Bilder verschieben", "Bilder und Logos auf der Seite verschieben, ersetzen oder entfernen."],
+        ["Scans lesen", "Text auf einer gescannten Seite erkennen, direkt auf Ihrem Mac."]
+      ]
     },
-    proof: {
-      aria: "Der Kept-Arbeitsablauf",
-      copyTitle: "Kopieren",
-      copyBody: "Alles, was nützlich ist",
-      editTitle: "Bearbeiten",
-      editBody: "Direkt in Kept",
-      pasteTitle: "Einfügen oder teilen",
-      pasteBody: "Genau dort, wo du es brauchst",
-      local: "Lokal auf deinem Mac gespeichert"
+    library: {
+      title: "Alles Kopierte an einem Ort",
+      text: "Text, Links, Code, Farben, Bilder, PDFs, Videos und Dateien. Sehen Sie vor dem Einfügen, was in einem Element steckt, und heften Sie an, was Sie oft brauchen.",
+      alt: "Das Kept-Fenster: links die Typen, in der Mitte die Kopien, rechts das gewählte Bild."
     },
-    studios: {
-      eyebrow: "Vier praktische Editoren",
-      title: "Eine Zwischenablage. Weniger Umwege.",
-      description: "Öffne den passenden Editor, nimm die kleine Änderung vor und arbeite direkt weiter.",
-      textTitle: "Text überarbeiten",
-      textBody: "Bearbeite, formatiere und verwende kopierten Text erneut, ohne deinen Arbeitsfluss zu unterbrechen.",
-      imageTitle: "Screenshot anpassen",
-      imageBody: "Schneide Screenshots und Bilder zu, markiere sie, füge Text hinzu und teile sie mit wenigen Klicks.",
-      videoTitle: "Video kürzen",
-      videoBody: "Kürze Videos, passe den Bildausschnitt an und füge zeitgesteuerten Text oder Formen hinzu.",
-      pdfTitle: "Unterstütztes PDF bearbeiten",
-      pdfBody: "Ändere unterstützte Texte und Objekte oder füge Text, Bilder, Unterschriften, Markierungen und Formen hinzu. Verwalte Seiten im selben Editor."
+    panel: {
+      title: "Finden, ohne zur Maus zu greifen",
+      text: "Drücken Sie in einer beliebigen App ⌘⇧V, tippen Sie ein Wort und drücken Sie die Eingabetaste. Mehrere Elemente lassen sich aufreihen und nacheinander einfügen.",
+      alt: "Das Schnellpanel. Gesucht wird „Rechnung“, die Vorschau zeigt die Rechnung."
     },
-    workflow: {
-      eyebrow: "Bleib bei deiner Aufgabe",
-      title: "Der fehlende Schritt zwischen Kopieren und Einfügen.",
-      description: "Kept macht den Verlauf deiner Zwischenablage zum Arbeitsbereich. So wird eine kleine Korrektur nicht zum Umweg durch drei andere Apps.",
-      step1Title: "Wie gewohnt kopieren",
-      step1Body: "Kept hält Texte, Links, Code, Farben, Bilder, Videos, PDFs, Dateien, Kontakte und Ereignisse auf deinem Mac durchsuchbar.",
-      step2Title: "Änderung vornehmen",
-      step2Body: "Öffne den passenden Editor in Kept oder im Schnellfenster und ändere nur das, was wirklich nötig ist.",
-      step3Title: "Einfügen, exportieren oder teilen",
-      step3Body: "Sende das Ergebnis an den richtigen Ort oder behalte eine bearbeitete Kopie, ohne das Original zu verlieren."
+    image: {
+      title: "Pfeile, Nummern, Weichzeichnen",
+      text: "Schneiden Sie ein Bildschirmfoto zu, zeigen Sie auf das Wichtige und zeichnen Sie weich, was niemand sehen soll. Das Ergebnis liegt in der Zwischenablage, das Original bleibt.",
+      alt: "Ein Bildschirmfoto mit Nummern, einem Pfeil und weichgezeichneten Adressen."
     },
-    media: {
-      eyebrow: "Echte App, echter Ablauf",
-      title: "Sieh zu, wie der Umweg verschwindet.",
-      description: "Erlebe, wie Kept Screenshots, Videos und unterstützte PDFs vom Kopieren bis zum Teilen verarbeitet.",
-      videoAria: "Kept Produktdemonstration",
-      fallbackTitle: "Der Kept Flow ist oben bereit",
-      fallbackBody: "Nutze die interaktive Vorschau, während der Produktfilm lädt."
+    video: {
+      title: "Video kürzen, Wichtiges zeigen",
+      text: "Kürzen, zuschneiden und Pfeile, Text oder Weichzeichner genau dort einsetzen, wo sie gebraucht werden.",
+      alt: "Ein Video von einem See mit Titel und Pfeil. Darunter ist der Teil markiert, der bleibt."
     },
     privacy: {
-      eyebrow: "Von Grund auf lokal",
-      title: "Deine Zwischenablage bleibt deine.",
-      description: "Kept ist für Arbeit gedacht, die auf deinem Mac bleiben soll. Deine Zwischenablage wird nicht an einen Kept-Cloud-Dienst gesendet.",
-      point1: "Kein Konto und keine Anmeldung",
-      point2: "Keine Cloud-Synchronisierung für Inhalte der Zwischenablage",
-      point3: "Optionale Bedienungshilfen-Berechtigung nur zum direkten Einfügen",
-      read: "Datenschutzerklärung lesen"
+      title: "Alles bleibt auf Ihrem Mac",
+      points: [
+        "Kein Konto, keine Cloud, kein Tracking.",
+        "Was Passwortmanager als privat markieren, wird nicht gesichert.",
+        "Passwörter, Schlüssel und Kartennummern werden vor dem Sichern unkenntlich gemacht.",
+        "Kept braucht keine besonderen Berechtigungen. macOS fragt nur, wenn Kept ⌘V für Sie drücken soll."
+      ],
+      link: "Datenschutzerklärung lesen (Englisch)"
     },
-    cta: {
-      eyebrow: "Kopieren. Bearbeiten. Weitermachen.",
-      title: "Alles Nützliche rund ums Kopieren und Einfügen an einem Ort.",
-      description: "Teste Kept auf deinem Mac. Wenn es zu deinem Arbeitsablauf passt, schaltest du alle Editoren mit einem einmaligen Kauf dauerhaft frei.",
-      primary: "Kept im Mac App Store laden",
-      secondary: "Zum Support",
-      note: "Kostenlos testen. Dauerhafte Freischaltung per Einmalkauf verfügbar."
+    plans: {
+      title: "Gratis starten, Pro einmal kaufen",
+      free: "Gratis",
+      freeItems: ["Die letzten 25 Elemente", "Suche, Sitzungen und alle sechs Themes", "3 angeheftete Elemente und 1 gespeicherter Text", "Je 3 gesicherte Bearbeitungen für PDFs, Bilder und Videos"],
+      pro: "Kept Pro, kein Abo",
+      proItems: ["Verlauf ohne Limit", "Unbegrenzt anheften, bearbeiten und Texte speichern", "Nach Typ filtern und Privat-Modus", "Bis zu 100 Regeln für Apps und Websites"]
     },
-    footer: {
-      tagline: "Ein lokaler Zwischenablage- und Bearbeitungsbereich für den Mac.",
-      privacy: "Datenschutz",
-      support: "Support",
-      eula: "Bedingungen",
-      contact: "Kontakt",
-      made: "Unabhängig in Türkiye entwickelt"
-    }
+    questions: {
+      title: "Fragen",
+      items: [
+        ["Kann Kept jedes PDF bearbeiten?", "Nein. Manche PDFs sind geschützt oder signiert, andere so aufgebaut, dass eine Änderung sie beschädigen würde. Kept sagt Ihnen das und lässt diese Teile unberührt. PDFs dürfen bis zu 250 MB groß sein, und in einem langen PDF können Sie die ersten 80 Seiten bearbeiten."],
+        ["Lädt Kept hoch, was ich kopiere?", "Nein. Alles, was Sie kopieren und bearbeiten, bleibt auf Ihrem Mac. Kept hat keinen Server und kein Konto. Browser oder Mail öffnen sich nur, wenn Sie auf einen Link zu unserer Website oder zum Support klicken, und es werden nie Elemente angehängt. Käufe wickelt Apple ab."],
+        ["Kann Kept für mich einfügen?", "Ja, wenn Sie das möchten. Ein ausgewähltes Element wird kopiert, und Sie drücken ⌘V, wo Sie es brauchen. Mit „Automatisch einfügen“ drückt Kept ⌘V für Sie. macOS lässt das nur mit Ihrer Erlaubnis zu und fragt einmal. Alles andere funktioniert auch ohne."],
+        ["Was passiert beim Bearbeiten mit dem Original?", "Es bleibt. „Fertig“ sichert Ihre Bearbeitung als neues Element, kopiert sie und schließt den Editor. Wenn Sie stattdessen das Original ändern möchten, wählen Sie „Original ersetzen“ im Menü neben „Fertig“."],
+        ["Kann ich meinen Verlauf auf einen anderen Mac übertragen?", "Ja. Exportieren Sie unter Einstellungen → Backups alle Elemente, übertragen Sie die Datei per AirDrop oder Laufwerk und importieren Sie sie auf dem anderen Mac. Kostenlos werden die 25 neuesten Elemente importiert, mit Pro alle."]
+      ]
+    },
+    end: { title: "Kopieren. Ändern. Einfügen." },
+    footer: { label: "Mehr", terms: "Nutzungsbedingungen", contact: "Kontakt" }
   },
-
   fr: {
     meta: {
-      title: "Kept — Modifiez ce que vous copiez sur Mac",
-      description: "Un gestionnaire de presse-papiers local pour Mac. Modifiez textes, captures d’écran, images, vidéos et PDF compatibles avant de les coller ou partager."
+      title: "Kept – Éditeur de PDF et historique du presse-papiers pour Mac",
+      description: "Cliquez sur une ligne du PDF et écrivez. Signez et annotez des PDF, des captures et des vidéos, et retrouvez tout ce que vous avez copié, sur votre Mac."
     },
-    a11y: {
-      skip: "Aller au contenu",
-      javascript: "JavaScript est nécessaire pour la démonstration interactive du flux Kept."
-    },
-    nav: {
-      aria: "Navigation principale",
-      features: "Studios",
-      workflow: "Fonctionnement",
-      privacy: "Confidentialité",
-      support: "Assistance",
-      language: "Choisir la langue",
-      download: "Voir sur l’App Store",
-      menu: "Ouvrir le menu de navigation"
-    },
+    nav: { label: "Menu principal", skip: "Aller au contenu", privacy: "Confidentialité", support: "Assistance", language: "Langue", download: "Télécharger" },
     hero: {
-      eyebrow: "Le presse-papiers, repensé.",
-      titleStart: "Modifiez ce que vous copiez.",
-      titleEmphasis: "Collez-le là où il faut.",
-      description: "Kept conserve l’historique de votre presse-papiers sur votre Mac et vous permet de modifier textes, captures d’écran, images, vidéos et PDF compatibles avant de les coller, exporter ou partager, sans ouvrir une autre app.",
-      primary: "Voir sur le Mac App Store",
-      secondary: "Essayer le flux Kept",
-      note: "Pas de compte. Pas de cloud. Vos contenus restent sur votre Mac."
+      title: "Cliquez sur une ligne du PDF et écrivez",
+      text: "Kept réunit un éditeur de PDF et l’historique du presse-papiers dans une seule app Mac. Corrigez ce que vous avez copié, puis collez-le où vous voulez.",
+      button: "Télécharger dans le Mac App Store",
+      note: "Gratuit pour commencer. macOS 13 ou version ultérieure.",
+      alt: "Une facture ouverte dans Kept. Le curseur est dans le total, qui vient d’être modifié."
     },
-    flow: {
-      kicker: "Flux Kept",
-      sourcesAria: "Choisissez un contenu copié",
-      text: "Texte",
-      image: "Capture d’écran",
-      video: "Vidéo",
-      pdf: "PDF compatible",
-      dropAria: "Déposer le contenu sélectionné dans Kept",
-      editor: "Éditeur Kept",
-      idle: "En attente",
-      picked: "Sélectionné",
-      edited: "Modifié",
-      complete: "Prêt à coller",
-      progressAria: "Progression du flux Kept",
-      stepChoose: "Choisir",
-      stepEdit: "Modifier",
-      stepFinish: "Coller",
-      instruction: "Choisissez une carte ou faites-la glisser dans Kept.",
-      actionsAria: "Actions de modification",
-      edit: "Faire une retouche",
-      paste: "Coller où vous voulez",
-      reset: "Recommencer",
-      hint: "Essayez : choisissez un élément copié, modifiez-le, puis collez-le."
+    pdf: {
+      title: "Ce que vous pouvez faire avec un PDF",
+      items: [
+        ["Modifier le texte", "Kept reprend la police, la taille et la couleur. Chaque étape s’annule avec ⌘Z."],
+        ["Signer et annoter", "Ajoutez une signature, du surlignage, des dessins, des flèches, des images et votre propre texte."],
+        ["Déplacer les images", "Déplacez, remplacez ou supprimez les images et les logos d’une page."],
+        ["Lire une page numérisée", "Reconnaissez le texte d’une page numérisée, directement sur votre Mac."]
+      ]
     },
-    proof: {
-      aria: "Le flux de travail Kept",
-      copyTitle: "Copier",
-      copyBody: "Tout contenu utile",
-      editTitle: "Modifier",
-      editBody: "Directement dans Kept",
-      pasteTitle: "Coller ou partager",
-      pasteBody: "À l’endroit voulu",
-      local: "Stocké localement sur votre Mac"
+    library: {
+      title: "Tout ce que vous copiez, au même endroit",
+      text: "Textes, liens, code, couleurs, images, PDF, vidéos et fichiers. Voyez ce que contient un élément avant de le coller et épinglez ce qui vous sert souvent.",
+      alt: "La fenêtre de Kept : les types à gauche, les copies au milieu, l’image choisie à droite."
     },
-    studios: {
-      eyebrow: "Quatre éditeurs pratiques",
-      title: "Un presse-papiers. Moins de détours.",
-      description: "Ouvrez l’éditeur adapté à ce que vous avez copié, effectuez la petite modification nécessaire et reprenez votre travail.",
-      textTitle: "Retouchez votre texte",
-      textBody: "Réécrivez, mettez en forme et réutilisez le texte copié sans interrompre votre travail.",
-      imageTitle: "Ajustez une capture d’écran",
-      imageBody: "Recadrez et annotez vos captures ou images, ajoutez du texte puis partagez-les en quelques clics.",
-      videoTitle: "Raccourcissez une vidéo",
-      videoBody: "Coupez et recadrez une vidéo, puis ajoutez du texte temporisé ou des formes avant de l’envoyer.",
-      pdfTitle: "Modifiez un PDF compatible",
-      pdfBody: "Modifiez le texte et les objets compatibles, ou ajoutez du texte, des images, des signatures, des surlignages et des formes. Gérez les pages dans le même éditeur."
+    panel: {
+      title: "Retrouvez tout sans la souris",
+      text: "Appuyez sur ⌘⇧V dans n’importe quelle app, tapez un mot, puis Retour. Vous pouvez aussi mettre plusieurs éléments à la file et les coller dans l’ordre.",
+      alt: "Le Panneau rapide. On cherche « facture » et l’aperçu montre la facture."
     },
-    workflow: {
-      eyebrow: "Restez dans votre tâche",
-      title: "L’étape manquante entre copier et coller.",
-      description: "Kept transforme l’historique du presse-papiers en espace de travail, pour qu’une petite correction ne vous oblige pas à passer par trois autres apps.",
-      step1Title: "Copiez comme d’habitude",
-      step1Body: "Kept garde textes, liens, code, couleurs, images, vidéos, PDF, fichiers, contacts et événements accessibles par recherche sur votre Mac.",
-      step2Title: "Effectuez la modification",
-      step2Body: "Ouvrez l’éditeur adapté depuis Kept ou le panneau rapide. Ne changez que ce qui doit l’être.",
-      step3Title: "Collez, exportez ou partagez",
-      step3Body: "Envoyez le résultat là où il doit aller, ou conservez une copie modifiée sans perdre l’original."
+    image: {
+      title: "Flèches, numéros et flou",
+      text: "Recadrez une capture d’écran, montrez l’essentiel et floutez ce que personne ne doit voir. Le résultat est dans le presse-papiers, l’original reste.",
+      alt: "Une capture d’écran avec des numéros, une flèche et des adresses floutées."
     },
-    media: {
-      eyebrow: "Une vraie app, un vrai flux",
-      title: "Voyez les détours disparaître.",
-      description: "Regardez Kept prendre en charge captures d’écran, vidéos et PDF compatibles, de la copie au partage.",
-      videoAria: "Vidéo de démonstration de Kept",
-      fallbackTitle: "Le flux Kept est disponible plus haut",
-      fallbackBody: "Utilisez l’aperçu interactif pendant le chargement de la vidéo."
+    video: {
+      title: "Raccourcissez une vidéo, montrez l’essentiel",
+      text: "Raccourcissez-la, recadrez-la, et placez flèches, texte ou flou exactement où il faut.",
+      alt: "Une vidéo d’un lac avec un titre et une flèche. En dessous, la partie conservée est marquée."
     },
     privacy: {
-      eyebrow: "Local par conception",
-      title: "Votre presse-papiers reste le vôtre.",
-      description: "Kept est conçu pour le travail qui doit rester sur votre Mac. Le contenu de votre presse-papiers n’est pas envoyé vers un service cloud Kept.",
-      point1: "Aucun compte ni connexion",
-      point2: "Aucune synchronisation cloud du presse-papiers",
-      point3: "Autorisation d’accessibilité facultative, uniquement pour le collage direct",
-      read: "Lire la politique de confidentialité"
+      title: "Tout reste sur votre Mac",
+      points: [
+        "Pas de compte, pas de cloud, pas de suivi.",
+        "Ce que les gestionnaires de mots de passe marquent comme privé n’est pas enregistré.",
+        "Les mots de passe, clés et numéros de carte sont masqués avant l’enregistrement.",
+        "Kept fonctionne sans autorisation particulière. macOS n’en demande une que si vous voulez que Kept appuie sur ⌘V à votre place."
+      ],
+      link: "Lire la politique de confidentialité (en anglais)"
     },
-    cta: {
-      eyebrow: "Copiez. Modifiez. Continuez.",
-      title: "Réunissez l’essentiel du copier-coller au même endroit.",
-      description: "Essayez Kept sur votre Mac. S’il convient à votre façon de travailler, débloquez tous les éditeurs à vie avec un achat unique.",
-      primary: "Télécharger Kept sur le Mac App Store",
-      secondary: "Accéder à l’assistance",
-      note: "Essai gratuit. Déblocage à vie par achat unique disponible."
+    plans: {
+      title: "Commencez gratuitement, achetez Pro une seule fois",
+      free: "Gratuit",
+      freeItems: ["Les 25 derniers éléments", "La recherche, les Sessions et les six thèmes", "3 éléments épinglés et 1 texte enregistré", "3 modifications enregistrées de PDF, 3 d’images et 3 de vidéos"],
+      pro: "Kept Pro, sans abonnement",
+      proItems: ["Historique sans limite", "Épingles, modifications et textes enregistrés illimités", "Filtres par type et Mode privé", "Jusqu’à 100 règles pour les apps et les sites web"]
     },
-    footer: {
-      tagline: "Un espace local de presse-papiers et de modification pour Mac.",
-      privacy: "Confidentialité",
-      support: "Assistance",
-      eula: "Conditions",
-      contact: "Contact",
-      made: "Développé indépendamment en Türkiye"
-    }
+    questions: {
+      title: "Questions",
+      items: [
+        ["Kept peut-il modifier tous les PDF ?", "Non. Certains sont protégés ou signés, d’autres sont construits de telle façon qu’une modification les abîmerait. Kept vous le dit et n’y touche pas. Un PDF peut peser jusqu’à 250 Mo et, dans un long document, vous pouvez modifier les 80 premières pages."],
+        ["Kept envoie-t-il ce que je copie ?", "Non. Tout ce que vous copiez et modifiez reste sur votre Mac. Kept n’a ni serveur ni compte. Votre navigateur ou votre app de messagerie ne s’ouvrent que si vous cliquez sur un lien vers notre site ou l’assistance, et aucun élément n’est jamais joint. Apple gère les achats."],
+        ["Kept peut-il coller à ma place ?", "Oui, si vous le souhaitez. Choisir un élément le copie, et vous appuyez sur ⌘V là où vous en avez besoin. Activez « Coller automatiquement » et Kept appuie sur ⌘V pour vous. macOS ne le permet qu’avec votre autorisation, demandée une seule fois. Tout le reste fonctionne sans elle."],
+        ["Que devient l’original quand je modifie ?", "Il reste. « Terminé » enregistre votre modification comme nouvel élément, la copie et ferme l’éditeur. Pour changer l’original, choisissez « Remplacer l’original » dans le menu à côté de « Terminé »."],
+        ["Puis-je déplacer mon historique vers un autre Mac ?", "Oui. Exportez tous les éléments dans Réglages → Sauvegardes, transférez le fichier par AirDrop ou sur un disque, puis importez-le sur l’autre Mac. La version gratuite importe les 25 plus récents, Pro les importe tous."]
+      ]
+    },
+    end: { title: "Copiez. Corrigez. Collez." },
+    footer: { label: "Plus", terms: "Conditions d’utilisation", contact: "Contact" }
   },
-
   es: {
     meta: {
-      title: "Kept — Edita lo que copias en el Mac",
-      description: "Un gestor de portapapeles local para Mac. Edita texto, capturas, imágenes, vídeos y PDF compatibles antes de pegarlos o compartirlos."
+      title: "Kept – Editor de PDF e historial del portapapeles para Mac",
+      description: "Haz clic en una línea del PDF y escribe. Firma y anota PDF, capturas y vídeos, y encuentra todo lo que has copiado. Todo se queda en tu Mac."
     },
-    a11y: {
-      skip: "Ir al contenido",
-      javascript: "JavaScript es necesario para la demostración interactiva del flujo de Kept."
-    },
-    nav: {
-      aria: "Navegación principal",
-      features: "Editores",
-      workflow: "Cómo funciona",
-      privacy: "Privacidad",
-      support: "Soporte",
-      language: "Elegir idioma",
-      download: "Ver en el App Store",
-      menu: "Abrir el menú de navegación"
-    },
+    nav: { label: "Menú principal", skip: "Ir al contenido", privacy: "Privacidad", support: "Soporte", language: "Idioma", download: "Descargar" },
     hero: {
-      eyebrow: "El portapapeles, replanteado.",
-      titleStart: "Edita lo que copias.",
-      titleEmphasis: "Pégalo donde lo necesitas.",
-      description: "Kept guarda el historial del portapapeles en tu Mac y te permite editar texto, capturas, imágenes, vídeos y PDF compatibles antes de pegar, exportar o compartir, sin abrir otra app.",
-      primary: "Ver en el Mac App Store",
-      secondary: "Probar el flujo de Kept",
-      note: "Sin cuenta. Sin nube. Tu contenido se queda en el Mac."
+      title: "Haz clic en una línea del PDF y escribe",
+      text: "Kept reúne un editor de PDF y el historial del portapapeles en una sola app para Mac. Corrige lo que has copiado y pégalo donde lo necesites.",
+      button: "Descargar en el Mac App Store",
+      note: "Empieza gratis. Requiere macOS 13 o posterior.",
+      alt: "Una factura abierta en Kept. El cursor está en el total, que se acaba de cambiar."
     },
-    flow: {
-      kicker: "Flujo de Kept",
-      sourcesAria: "Elige algo que hayas copiado",
-      text: "Texto",
-      image: "Captura",
-      video: "Vídeo",
-      pdf: "PDF compatible",
-      dropAria: "Colocar el elemento seleccionado en Kept",
-      editor: "Editor de Kept",
-      idle: "En espera",
-      picked: "Seleccionado",
-      edited: "Editado",
-      complete: "Listo para pegar",
-      progressAria: "Progreso del flujo de Kept",
-      stepChoose: "Elegir",
-      stepEdit: "Editar",
-      stepFinish: "Pegar",
-      instruction: "Elige una tarjeta o arrástrala a Kept.",
-      actionsAria: "Acciones de edición",
-      edit: "Hacer un ajuste rápido",
-      paste: "Pegar en cualquier sitio",
-      reset: "Empezar de nuevo",
-      hint: "Pruébalo: elige algo copiado, edítalo y pégalo."
+    pdf: {
+      title: "Qué puedes hacer con un PDF",
+      items: [
+        ["Editar el texto", "Kept usa la misma fuente, tamaño y color. Deshaz cada paso con ⌘Z."],
+        ["Firmar y anotar", "Añade una firma, resaltados, dibujos, flechas, imágenes y tu propio texto."],
+        ["Mover imágenes", "Mueve, reemplaza o elimina las imágenes y los logotipos de una página."],
+        ["Leer un escaneo", "Reconoce el texto de una página escaneada en tu propio Mac."]
+      ]
     },
-    proof: {
-      aria: "El flujo de trabajo de Kept",
-      copyTitle: "Copiar",
-      copyBody: "Cualquier contenido útil",
-      editTitle: "Editar",
-      editBody: "Directamente en Kept",
-      pasteTitle: "Pegar o compartir",
-      pasteBody: "Donde lo necesites",
-      local: "Guardado localmente en tu Mac"
+    library: {
+      title: "Todo lo que copias, en un solo lugar",
+      text: "Textos, enlaces, código, colores, imágenes, PDF, vídeos y archivos. Mira qué hay en un elemento antes de pegarlo y fija lo que usas a menudo.",
+      alt: "La ventana de Kept: los tipos a la izquierda, las copias en el centro y la imagen elegida a la derecha."
     },
-    studios: {
-      eyebrow: "Cuatro editores prácticos",
-      title: "Un portapapeles. Menos rodeos.",
-      description: "Abre el editor adecuado para lo que has copiado, haz el pequeño cambio que necesitas y sigue trabajando.",
-      textTitle: "Retoca el texto",
-      textBody: "Reescribe, da formato y reutiliza el texto copiado sin interrumpir tu flujo.",
-      imageTitle: "Ajusta una captura",
-      imageBody: "Recorta y anota capturas o imágenes, añade texto y compártelas con unos pocos clics.",
-      videoTitle: "Recorta un vídeo",
-      videoBody: "Corta y reencuadra vídeos, y añade texto temporizado o formas antes de enviarlos.",
-      pdfTitle: "Edita un PDF compatible",
-      pdfBody: "Modifica texto y objetos compatibles, o añade texto, imágenes, firmas, resaltados y formas. Gestiona las páginas en el mismo editor."
+    panel: {
+      title: "Encuéntralo sin tocar el ratón",
+      text: "Pulsa ⌘⇧V en cualquier app, escribe una palabra y pulsa Retorno. También puedes poner varios elementos en la cola y pegarlos en orden.",
+      alt: "El Panel rápido. Se busca «factura» y la vista previa muestra la factura."
     },
-    workflow: {
-      eyebrow: "Sigue con tu tarea",
-      title: "El paso que faltaba entre copiar y pegar.",
-      description: "Kept convierte el historial del portapapeles en un espacio de trabajo para que una corrección rápida no te obligue a pasar por otras tres apps.",
-      step1Title: "Copia como siempre",
-      step1Body: "Kept mantiene texto, enlaces, código, colores, imágenes, vídeos, PDF, archivos, contactos y eventos disponibles para buscar en tu Mac.",
-      step2Title: "Haz el cambio",
-      step2Body: "Abre el editor correspondiente desde Kept o el panel rápido. Ajusta solo lo necesario.",
-      step3Title: "Pega, exporta o comparte",
-      step3Body: "Envía el resultado donde corresponde o conserva una copia editada sin perder el original."
+    image: {
+      title: "Flechas, números y desenfoque",
+      text: "Recorta una captura, señala lo importante y desenfoca lo que nadie debe ver. El resultado queda en el portapapeles y el original se conserva.",
+      alt: "Una captura con números, una flecha y direcciones desenfocadas."
     },
-    media: {
-      eyebrow: "La app real, el flujo real",
-      title: "Mira cómo desaparecen los rodeos.",
-      description: "Descubre cómo Kept gestiona capturas, vídeos y PDF compatibles desde la copia hasta el momento de compartir.",
-      videoAria: "Vídeo de demostración de Kept",
-      fallbackTitle: "El flujo de Kept está listo arriba",
-      fallbackBody: "Usa la vista interactiva mientras se carga el vídeo del producto."
+    video: {
+      title: "Acorta un vídeo y señala lo importante",
+      text: "Acórtalo, recórtalo y pon flechas, texto o desenfoque justo donde hacen falta.",
+      alt: "Un vídeo de un lago con un título y una flecha. Debajo está marcada la parte que se conserva."
     },
     privacy: {
-      eyebrow: "Local por diseño",
-      title: "Tu portapapeles sigue siendo tuyo.",
-      description: "Kept está diseñado para el trabajo que debe permanecer en tu Mac. El contenido del portapapeles no se envía a ningún servicio en la nube de Kept.",
-      point1: "Sin cuenta ni inicio de sesión",
-      point2: "Sin sincronización en la nube del contenido del portapapeles",
-      point3: "Permiso de accesibilidad opcional y solo para pegar directamente",
-      read: "Leer la política de privacidad"
+      title: "Todo se queda en tu Mac",
+      points: [
+        "Sin cuenta, sin nube, sin rastreo.",
+        "Lo que los gestores de contraseñas marcan como privado no se guarda.",
+        "Las contraseñas, claves y números de tarjeta se ocultan antes de guardar la copia.",
+        "Kept funciona sin permisos especiales. macOS solo pregunta si quieres que Kept pulse ⌘V por ti."
+      ],
+      link: "Leer la política de privacidad (en inglés)"
     },
-    cta: {
-      eyebrow: "Copia. Edita. Sigue adelante.",
-      title: "Reúne la parte útil de copiar y pegar en un solo lugar.",
-      description: "Prueba Kept en tu Mac. Si encaja con tu forma de trabajar, desbloquea todos los editores para siempre con una sola compra.",
-      primary: "Descargar Kept en el Mac App Store",
-      secondary: "Ir a soporte",
-      note: "Prueba gratuita. Desbloqueo de por vida disponible con un único pago."
+    plans: {
+      title: "Empieza gratis, compra Pro una sola vez",
+      free: "Gratis",
+      freeItems: ["Los últimos 25 elementos", "Búsqueda, Sesiones y los seis temas", "3 elementos fijados y 1 texto guardado", "3 ediciones guardadas de PDF, 3 de imagen y 3 de vídeo"],
+      pro: "Kept Pro, sin suscripción",
+      proItems: ["Historial sin límite", "Elementos fijados, ediciones y textos guardados ilimitados", "Filtros por tipo y Modo privado", "Hasta 100 reglas de apps y sitios web"]
     },
-    footer: {
-      tagline: "Un espacio local de portapapeles y edición para Mac.",
-      privacy: "Privacidad",
-      support: "Soporte",
-      eula: "Condiciones",
-      contact: "Contacto",
-      made: "Desarrollado de forma independiente en Türkiye"
-    }
+    questions: {
+      title: "Preguntas",
+      items: [
+        ["¿Puede Kept editar cualquier PDF?", "No. Algunos están protegidos o firmados, y otros están hechos de tal forma que un cambio los dañaría. Kept te lo dice y no toca esas partes. Un PDF puede ocupar hasta 250 MB y, en uno largo, puedes editar las primeras 80 páginas."],
+        ["¿Kept sube lo que copio?", "No. Todo lo que copias y editas se queda en tu Mac. Kept no tiene servidores ni cuentas. Tu navegador o tu app de correo solo se abren cuando haces clic en un enlace a nuestro sitio web o a soporte, y nunca se adjuntan elementos. Apple gestiona las compras."],
+        ["¿Puede Kept pegar por mí?", "Sí, si quieres. Al elegir un elemento se copia, y tú pulsas ⌘V donde lo necesites. Activa «Pegar automáticamente» y Kept pulsará ⌘V por ti. macOS solo lo permite con tu permiso y lo pide una vez. Todo lo demás funciona sin él."],
+        ["¿Qué pasa con el original cuando edito?", "Se conserva. «Listo» guarda tu edición como un elemento nuevo, la copia y cierra el editor. Si prefieres cambiar el original, elige «Reemplazar original» en el menú junto a «Listo»."],
+        ["¿Puedo mover mi historial a otro Mac?", "Sí. Exporta todos los elementos en Ajustes → Copias de seguridad, pasa el archivo por AirDrop o en un disco e impórtalo en el otro Mac. Gratis importa los 25 más recientes; Pro, todos."]
+      ]
+    },
+    end: { title: "Copia. Corrige. Pega." },
+    footer: { label: "Más", terms: "Términos de uso", contact: "Contacto" }
   },
-
   "pt-BR": {
     meta: {
-      title: "Kept — Edite o que você copia no Mac",
-      description: "Um gerenciador de área de transferência local para Mac. Edite textos, capturas de tela, imagens, vídeos e PDFs compatíveis antes de colar ou compartilhar."
+      title: "Kept – Editor de PDF e histórico da área de transferência para Mac",
+      description: "Clique em uma linha do PDF e digite. Assine e anote PDFs, capturas e vídeos, e encontre tudo o que você copiou. Tudo fica no seu Mac."
     },
-    a11y: {
-      skip: "Ir para o conteúdo",
-      javascript: "O JavaScript é necessário para a demonstração interativa do fluxo do Kept."
-    },
-    nav: {
-      aria: "Navegação principal",
-      features: "Editores",
-      workflow: "Como funciona",
-      privacy: "Privacidade",
-      support: "Suporte",
-      language: "Escolher idioma",
-      download: "Ver na App Store",
-      menu: "Abrir o menu de navegação"
-    },
+    nav: { label: "Menu principal", skip: "Ir para o conteúdo", privacy: "Privacidade", support: "Suporte", language: "Idioma", download: "Baixar" },
     hero: {
-      eyebrow: "Área de transferência, repensada.",
-      titleStart: "Edite o que você copia.",
-      titleEmphasis: "Cole onde precisa.",
-      description: "O Kept mantém o histórico da área de transferência no seu Mac e permite editar textos, capturas de tela, imagens, vídeos e PDFs compatíveis antes de colar, exportar ou compartilhar — sem abrir outro app.",
-      primary: "Ver na Mac App Store",
-      secondary: "Testar o fluxo do Kept",
-      note: "Sem conta. Sem nuvem. Seu conteúdo fica no Mac."
+      title: "Clique em uma linha do PDF e digite",
+      text: "O Kept reúne um editor de PDF e o histórico da área de transferência em um só app para Mac. Corrija o que você copiou e cole onde precisar.",
+      button: "Baixar na Mac App Store",
+      note: "Comece grátis. Requer macOS 13 ou posterior.",
+      alt: "Uma fatura aberta no Kept. O cursor está no total, que acabou de ser alterado."
     },
-    flow: {
-      kicker: "Fluxo do Kept",
-      sourcesAria: "Escolha algo que você copiou",
-      text: "Texto",
-      image: "Captura de tela",
-      video: "Vídeo",
-      pdf: "PDF compatível",
-      dropAria: "Colocar o item selecionado no Kept",
-      editor: "Editor do Kept",
-      idle: "Aguardando",
-      picked: "Selecionado",
-      edited: "Editado",
-      complete: "Pronto para colar",
-      progressAria: "Progresso do fluxo do Kept",
-      stepChoose: "Escolher",
-      stepEdit: "Editar",
-      stepFinish: "Colar",
-      instruction: "Escolha um cartão ou arraste-o para o Kept.",
-      actionsAria: "Ações de edição",
-      edit: "Fazer um ajuste rápido",
-      paste: "Colar em qualquer lugar",
-      reset: "Começar de novo",
-      hint: "Experimente: escolha um item copiado, edite e cole."
+    pdf: {
+      title: "O que você pode fazer com um PDF",
+      items: [
+        ["Editar o texto", "O Kept usa a mesma fonte, tamanho e cor. Desfaça cada passo com ⌘Z."],
+        ["Assinar e anotar", "Adicione uma assinatura, destaques, desenhos, setas, imagens e seu próprio texto."],
+        ["Mover imagens", "Mova, substitua ou remova as imagens e os logotipos de uma página."],
+        ["Ler uma digitalização", "Reconheça o texto de uma página digitalizada no próprio Mac."]
+      ]
     },
-    proof: {
-      aria: "O fluxo de trabalho do Kept",
-      copyTitle: "Copiar",
-      copyBody: "Tudo que for útil",
-      editTitle: "Editar",
-      editBody: "Direto no Kept",
-      pasteTitle: "Colar ou compartilhar",
-      pasteBody: "Onde você precisar",
-      local: "Armazenado localmente no seu Mac"
+    library: {
+      title: "Tudo o que você copia, em um só lugar",
+      text: "Textos, links, código, cores, imagens, PDFs, vídeos e arquivos. Veja o que há em um item antes de colar e fixe o que você usa sempre.",
+      alt: "A janela do Kept: tipos à esquerda, cópias no meio e a imagem escolhida à direita."
     },
-    studios: {
-      eyebrow: "Quatro editores práticos",
-      title: "Uma área de transferência. Menos desvios.",
-      description: "Abra o editor certo para o que você copiou, faça a pequena mudança necessária e continue trabalhando.",
-      textTitle: "Ajuste o texto",
-      textBody: "Reescreva, formate e reutilize o texto copiado sem interromper seu fluxo.",
-      imageTitle: "Edite uma captura de tela",
-      imageBody: "Recorte e anote capturas ou imagens, adicione texto e compartilhe em poucos cliques.",
-      videoTitle: "Corte um vídeo",
-      videoBody: "Corte e reenquadre vídeos, e adicione textos temporizados ou formas antes de enviar.",
-      pdfTitle: "Edite um PDF compatível",
-      pdfBody: "Altere textos e objetos compatíveis ou adicione textos, imagens, assinaturas, destaques e formas. Gerencie as páginas no mesmo editor."
+    panel: {
+      title: "Encontre sem usar o mouse",
+      text: "Pressione ⌘⇧V em qualquer app, digite uma palavra e pressione Return. Você também pode pôr vários itens na fila e colar em ordem.",
+      alt: "O Painel rápido. A busca é por “fatura” e a prévia mostra a fatura."
     },
-    workflow: {
-      eyebrow: "Continue na sua tarefa",
-      title: "O passo que faltava entre copiar e colar.",
-      description: "O Kept transforma o histórico da área de transferência em um espaço de trabalho, para que uma correção rápida não vire um passeio por outros três apps.",
-      step1Title: "Copie como sempre",
-      step1Body: "O Kept mantém textos, links, códigos, cores, imagens, vídeos, PDFs, arquivos, contatos e eventos pesquisáveis no seu Mac.",
-      step2Title: "Faça a mudança",
-      step2Body: "Abra o editor certo pelo Kept ou pelo painel rápido. Ajuste somente o necessário.",
-      step3Title: "Cole, exporte ou compartilhe",
-      step3Body: "Envie o resultado para onde precisa ou guarde uma cópia editada sem perder o original."
+    image: {
+      title: "Setas, números e desfoque",
+      text: "Corte uma captura, aponte o que importa e desfoque o que ninguém deve ver. O resultado fica na área de transferência e o original continua lá.",
+      alt: "Uma captura de tela com números, uma seta e endereços desfocados."
     },
-    media: {
-      eyebrow: "App real, fluxo real",
-      title: "Veja os desvios desaparecerem.",
-      description: "Veja o Kept trabalhar com capturas de tela, vídeos e PDFs compatíveis desde a cópia até o compartilhamento.",
-      videoAria: "Vídeo de demonstração do Kept",
-      fallbackTitle: "O fluxo do Kept está pronto acima",
-      fallbackBody: "Use a demonstração interativa enquanto o vídeo do produto carrega."
+    video: {
+      title: "Encurte um vídeo e mostre o que importa",
+      text: "Encurte, corte e ponha setas, texto ou desfoque exatamente onde precisar.",
+      alt: "Um vídeo de um lago com um título e uma seta. Abaixo, a parte que fica está marcada."
     },
     privacy: {
-      eyebrow: "Local por princípio",
-      title: "Sua área de transferência continua sendo sua.",
-      description: "O Kept foi criado para o trabalho que deve permanecer no seu Mac. O conteúdo da área de transferência não é enviado a um serviço de nuvem do Kept.",
-      point1: "Sem conta ou login",
-      point2: "Sem sincronização na nuvem do conteúdo da área de transferência",
-      point3: "Permissão de Acessibilidade opcional, somente para colar diretamente",
-      read: "Ler a política de privacidade"
+      title: "Tudo fica no seu Mac",
+      points: [
+        "Sem conta, sem nuvem, sem rastreamento.",
+        "O que os gerenciadores de senhas marcam como privado não é salvo.",
+        "Senhas, chaves e números de cartão são ocultados antes de salvar.",
+        "O Kept funciona sem permissões especiais. O macOS só pergunta se você quiser que o Kept pressione ⌘V por você."
+      ],
+      link: "Ler a política de privacidade (em inglês)"
     },
-    cta: {
-      eyebrow: "Copie. Edite. Continue.",
-      title: "Reúna a parte útil de copiar e colar em um só lugar.",
-      description: "Experimente o Kept no seu Mac. Se ele combinar com seu fluxo, desbloqueie todos os editores para sempre com uma única compra.",
-      primary: "Baixar o Kept na Mac App Store",
-      secondary: "Acessar o suporte",
-      note: "Teste grátis. Desbloqueio vitalício disponível com pagamento único."
+    plans: {
+      title: "Comece grátis, compre o Pro uma única vez",
+      free: "Grátis",
+      freeItems: ["Os últimos 25 itens", "Busca, Sessões e os seis temas", "3 itens fixados e 1 texto salvo", "3 edições salvas de PDF, 3 de imagem e 3 de vídeo"],
+      pro: "Kept Pro, sem assinatura",
+      proItems: ["Histórico sem limite", "Itens fixados, edições e textos salvos ilimitados", "Filtros por tipo e Modo privado", "Até 100 regras de apps e sites"]
     },
-    footer: {
-      tagline: "Um espaço local de área de transferência e edição para Mac.",
-      privacy: "Privacidade",
-      support: "Suporte",
-      eula: "Termos",
-      contact: "Contato",
-      made: "Desenvolvido de forma independente na Türkiye"
-    }
+    questions: {
+      title: "Perguntas",
+      items: [
+        ["O Kept edita qualquer PDF?", "Não. Alguns são protegidos ou assinados, outros são feitos de um jeito que uma mudança causaria danos. O Kept avisa e não mexe nessas partes. Um PDF pode ter até 250 MB e, em um documento longo, você pode editar as primeiras 80 páginas."],
+        ["O Kept envia o que eu copio?", "Não. Tudo o que você copia e edita fica no seu Mac. O Kept não tem servidor nem conta. Seu navegador ou app de e-mail só abre quando você clica em um link para nosso site ou para o suporte, e nenhum item é anexado. A Apple cuida das compras."],
+        ["O Kept pode colar por mim?", "Sim, se você quiser. Escolher um item o copia, e você pressiona ⌘V onde precisar. Ative “Colar automaticamente” e o Kept pressiona ⌘V por você. O macOS só permite isso com sua permissão e pergunta uma vez. Todo o resto funciona sem ela."],
+        ["O que acontece com o original quando edito?", "Ele continua lá. “Concluído” salva sua edição como um novo item, copia e fecha o editor. Para mudar o original, escolha “Substituir original” no menu ao lado de “Concluído”."],
+        ["Posso mover meu histórico para outro Mac?", "Sim. Exporte todos os itens em Ajustes → Backups, leve o arquivo por AirDrop ou em um disco e importe-o no outro Mac. A versão grátis importa os 25 mais recentes; o Pro, todos."]
+      ]
+    },
+    end: { title: "Copie. Corrija. Cole." },
+    footer: { label: "Mais", terms: "Termos de uso", contact: "Contato" }
   },
-
   ja: {
     meta: {
-      title: "Kept — Macでコピーしたものを、その場で編集",
-      description: "Mac向けのローカル優先クリップボード管理アプリ。コピーしたテキスト、スクリーンショット、画像、動画、対応PDFを貼り付けや共有の前に編集できます。"
+      title: "Kept – Mac用PDFエディタとクリップボード履歴",
+      description: "PDFの行をクリックして、そのまま入力。PDFへの署名や書き込み、スクリーンショットやビデオの編集、コピー履歴の検索まで、すべてMacの中で。"
     },
-    a11y: {
-      skip: "本文へ移動",
-      javascript: "インタラクティブなKept FlowデモにはJavaScriptが必要です。"
-    },
-    nav: {
-      aria: "メインナビゲーション",
-      features: "編集ツール",
-      workflow: "使い方",
-      privacy: "プライバシー",
-      support: "サポート",
-      language: "言語を選択",
-      download: "App Storeで見る",
-      menu: "ナビゲーションメニューを開く"
-    },
+    nav: { label: "メインメニュー", skip: "本文へ移動", privacy: "プライバシー", support: "サポート", language: "言語", download: "入手" },
     hero: {
-      eyebrow: "クリップボードを、もっと実用的に。",
-      titleStart: "コピーしたものを整えて、",
-      titleEmphasis: "そのまま貼り付け。",
-      description: "Keptはクリップボード履歴をMac内に保存し、テキスト、スクリーンショット、画像、動画、対応PDFを、別のアプリを開かずに編集してから貼り付け・書き出し・共有できます。",
-      primary: "Mac App Storeで見る",
-      secondary: "Kept Flowを試す",
-      note: "アカウント不要。クラウド不要。内容はMac内に残ります。"
+      title: "PDFの行をクリックして、そのまま入力",
+      text: "Keptは、PDFエディタとクリップボード履歴をひとつにしたMacアプリです。コピーしたものを直して、必要な場所にペーストできます。",
+      button: "Mac App Storeで入手",
+      note: "無料で始められます。macOS 13以降が必要です。",
+      alt: "Keptで開いた請求書。変更したばかりの合計にカーソルがあります。"
     },
-    flow: {
-      kicker: "Kept Flow",
-      sourcesAria: "コピーした項目を選択",
-      text: "テキスト",
-      image: "スクリーンショット",
-      video: "動画",
-      pdf: "対応PDF",
-      dropAria: "選択した項目をKeptに入れる",
-      editor: "Keptエディタ",
-      idle: "待機中",
-      picked: "選択済み",
-      edited: "編集済み",
-      complete: "貼り付け準備完了",
-      progressAria: "Kept Flowの進行状況",
-      stepChoose: "選択",
-      stepEdit: "編集",
-      stepFinish: "貼り付け",
-      instruction: "カードを選ぶか、Keptへドラッグしてください。",
-      actionsAria: "編集操作",
-      edit: "すばやく編集",
-      paste: "好きな場所に貼り付け",
-      reset: "最初から試す",
-      hint: "コピーした項目を選び、編集して、貼り付けてみてください。"
+    pdf: {
+      title: "PDFでできること",
+      items: [
+        ["文字を編集", "フォント、サイズ、色はKeptが合わせます。操作は⌘Zで取り消せます。"],
+        ["署名と書き込み", "署名、ハイライト、手書き、矢印、画像、テキストを追加できます。"],
+        ["画像を動かす", "ページ上の画像やロゴを移動、差し替え、削除できます。"],
+        ["スキャンを読み取る", "スキャンしたページの文字を、Macの中で認識します。"]
+      ]
     },
-    proof: {
-      aria: "Keptのワークフロー",
-      copyTitle: "コピー",
-      copyBody: "必要なものを何でも",
-      editTitle: "編集",
-      editBody: "Keptの中で",
-      pasteTitle: "貼り付け・共有",
-      pasteBody: "必要な場所へ",
-      local: "Mac内にローカル保存"
+    library: {
+      title: "コピーしたものを、ひとつの場所に",
+      text: "テキスト、リンク、コード、カラー、画像、PDF、ビデオ、ファイル。ペーストする前に中身を確認でき、よく使う項目はピン留めできます。",
+      alt: "Keptのウィンドウ。左に種類、中央にコピーした項目、右に選んだ画像。"
     },
-    studios: {
-      eyebrow: "4つの実用的な編集ツール",
-      title: "ひとつのクリップボードで、寄り道を減らす。",
-      description: "コピーした内容に合う編集ツールを開き、必要な部分だけ直して、すぐに作業へ戻れます。",
-      textTitle: "テキストを整える",
-      textBody: "コピーしたテキストを編集・書式設定し、作業を止めずに再利用できます。",
-      imageTitle: "スクリーンショットを仕上げる",
-      imageBody: "スクリーンショットや画像を切り抜き、注釈やテキストを追加して、すぐに共有できます。",
-      videoTitle: "動画をトリミング",
-      videoBody: "動画の長さや表示範囲を調整し、時間指定のテキストや図形を追加できます。",
-      pdfTitle: "対応PDFを編集",
-      pdfBody: "対応するテキストやオブジェクトを修正し、テキスト、画像、署名、ハイライト、図形を追加。ページも同じエディタで管理できます。"
+    panel: {
+      title: "マウスを使わずに見つける",
+      text: "どのアプリでも⌘⇧Vを押して言葉を入力し、Returnキーを押すだけ。複数の項目をキューに入れて、順番にペーストすることもできます。",
+      alt: "クイックパネル。「請求書」で検索し、プレビューに請求書が表示されています。"
     },
-    workflow: {
-      eyebrow: "作業の流れを止めない",
-      title: "コピーと貼り付けの間に、足りなかった一手を。",
-      description: "Keptはクリップボード履歴を作業スペースに変えます。小さな修正のために、いくつものアプリを行き来する必要はありません。",
-      step1Title: "いつも通りコピー",
-      step1Body: "テキスト、リンク、コード、カラー、画像、動画、PDF、ファイル、連絡先、イベントをMac内で検索できます。",
-      step2Title: "必要なところだけ編集",
-      step2Body: "Keptまたはクイックパネルから合う編集ツールを開き、必要な部分だけ調整します。",
-      step3Title: "貼り付け・書き出し・共有",
-      step3Body: "結果を必要な場所へ送り、元の内容を残したまま編集済みコピーを保存することもできます。"
+    image: {
+      title: "矢印、番号、ぼかし",
+      text: "スクリーンショットを切り抜き、大事なところを示し、見せたくない部分をぼかせます。結果はクリップボードに入り、元の画像は残ります。",
+      alt: "番号、矢印、ぼかしたアドレスのあるスクリーンショット。"
     },
-    media: {
-      eyebrow: "実際のアプリ、実際の流れ",
-      title: "寄り道がなくなる瞬間を。",
-      description: "スクリーンショット、動画、対応PDFを、コピーから共有までKeptが扱う様子をご覧ください。",
-      videoAria: "Kept製品デモ動画",
-      fallbackTitle: "上のKept Flowをお試しください",
-      fallbackBody: "製品動画の読み込み中も、インタラクティブなデモを利用できます。"
+    video: {
+      title: "ビデオを短くして、要点を示す",
+      text: "長さを調整し、切り抜き、必要な場面に矢印、テキスト、ぼかしを入れられます。",
+      alt: "タイトルと矢印を入れた湖のビデオ。下に、残す部分が示されています。"
     },
     privacy: {
-      eyebrow: "最初からローカル設計",
-      title: "クリップボードの内容は、あなたのMacだけに。",
-      description: "Keptは、Mac内に残すべき作業のために設計されています。クリップボードの内容がKeptのクラウドサービスへ送信されることはありません。",
-      point1: "アカウント登録・ログイン不要",
-      point2: "クリップボード内容のクラウド同期なし",
-      point3: "アクセシビリティ権限は任意で、直接貼り付けにのみ使用",
-      read: "プライバシーポリシーを読む"
+      title: "すべて、このMacの中に",
+      points: [
+        "アカウント、クラウド、トラッキングはありません。",
+        "パスワード管理アプリが非公開とした内容は保存しません。",
+        "パスワード、キー、カード番号は保存前に伏せられます。",
+        "特別な許可なしで使えます。macOSが確認するのは、⌘VをKeptに任せたいときだけです。"
+      ],
+      link: "プライバシーポリシーを読む（英語）"
     },
-    cta: {
-      eyebrow: "コピー。編集。そのまま次へ。",
-      title: "コピーと貼り付けに必要な機能を、ひとつの場所へ。",
-      description: "まずはMacでKeptをお試しください。使い方に合えば、一度の購入ですべての編集機能をずっと利用できます。",
-      primary: "Mac App StoreでKeptを入手",
-      secondary: "サポートを見る",
-      note: "無料で試せます。一度の購入で利用できる買い切り版があります。"
+    plans: {
+      title: "無料で始めて、Proは一度だけの購入",
+      free: "無料版",
+      freeItems: ["最新25件の履歴", "検索、セッション、6つのテーマすべて", "ピン留め3件、保存済みテキスト1件", "PDF・画像・ビデオの編集の保存が各3回"],
+      pro: "Kept Pro（サブスクリプションなし）",
+      proItems: ["履歴の上限なし", "ピン留め、編集、保存済みテキストの上限なし", "種類での絞り込みとプライベートモード", "アプリとウェブサイトのルール（最大100件）"]
     },
-    footer: {
-      tagline: "Mac向けのローカル優先クリップボード＆編集ワークスペース。",
-      privacy: "プライバシー",
-      support: "サポート",
-      eula: "利用規約",
-      contact: "お問い合わせ",
-      made: "Türkiyeで独立開発"
-    }
+    questions: {
+      title: "よくある質問",
+      items: [
+        ["どんなPDFでも編集できますか？", "いいえ。保護や電子署名のあるもの、変更すると壊れてしまう構造のものがあります。その場合はKeptがお知らせし、その部分には手を加えません。PDFは250MBまで、長い文書では最初の80ページを編集できます。"],
+        ["コピーした内容はアップロードされますか？", "いいえ。コピーや編集した内容は、すべてお使いのMacの中に残ります。Keptにはサーバーもアカウントもありません。ブラウザやメールアプリが開くのは、ウェブサイトやサポートへのリンクをクリックしたときだけで、項目が添付されることはありません。購入の処理はAppleが行います。"],
+        ["自動でペーストできますか？", "はい、設定すればできます。項目を選ぶとコピーされるので、必要な場所で⌘Vを押します。「自動でペースト」をオンにすると、⌘VもKeptが押します。これにはmacOSの許可が必要で、確認は一度だけです。許可しなくても、ほかの機能はすべて使えます。"],
+        ["編集すると元の項目はどうなりますか？", "そのまま残ります。「完了」を押すと、編集した内容が新しい項目として保存・コピーされ、エディタが閉じます。元の項目を変更するには、「完了」の横のメニューから「元の項目を置き換える」を選んでください。"],
+        ["履歴を別のMacに移せますか？", "はい。設定 → バックアップですべての項目を書き出し、AirDropや外付けドライブでファイルを移して、別のMacで読み込んでください。無料版では最新の25項目、Proではすべてを読み込めます。"]
+      ]
+    },
+    end: { title: "コピーして、直して、ペースト。" },
+    footer: { label: "その他", terms: "利用規約", contact: "お問い合わせ" }
   }
 };

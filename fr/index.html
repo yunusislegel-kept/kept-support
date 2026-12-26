@@ -1,16 +1,15 @@
 <!doctype html>
-<html lang="fr" dir="ltr" data-root-prefix="../">
+<html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kept — Modifiez ce que vous copiez sur Mac</title>
-  <meta name="description" content="Un gestionnaire de presse-papiers local pour Mac. Modifiez textes, captures d’écran, images, vidéos et PDF compatibles avant de les coller ou partager.">
+  <title>Kept – Éditeur de PDF et historique du presse-papiers pour Mac</title>
+  <meta name="description" content="Cliquez sur une ligne du PDF et écrivez. Signez et annotez des PDF, des captures et des vidéos, et retrouvez tout ce que vous avez copié, sur votre Mac.">
   <meta name="robots" content="index,follow,max-image-preview:large">
-  <meta name="theme-color" content="#050706">
-  <meta name="apple-itunes-app" content="app-id=6772479708">
+  <meta name="google-site-verification" content="f3bc124ElQyAXEG0vBiauz5J0_CD35lAfEdSwOCVrFQ">
+  <meta name="theme-color" media="(prefers-color-scheme: light)" content="#f6f4f1">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#131715">
   <link rel="canonical" href="https://yunusislegel-kept.github.io/kept-support/fr/">
-  <link rel="icon" href="../assets/KeptLogo.png">
-  <link rel="apple-touch-icon" href="../assets/KeptLogo.png">
   <link rel="alternate" hreflang="en" href="https://yunusislegel-kept.github.io/kept-support/">
   <link rel="alternate" hreflang="tr" href="https://yunusislegel-kept.github.io/kept-support/tr/">
   <link rel="alternate" hreflang="de" href="https://yunusislegel-kept.github.io/kept-support/de/">
@@ -19,10 +18,12 @@
   <link rel="alternate" hreflang="pt-BR" href="https://yunusislegel-kept.github.io/kept-support/pt-BR/">
   <link rel="alternate" hreflang="ja" href="https://yunusislegel-kept.github.io/kept-support/ja/">
   <link rel="alternate" hreflang="x-default" href="https://yunusislegel-kept.github.io/kept-support/">
+  <link rel="icon" href="../assets/kept-icon.png">
+  <link rel="apple-touch-icon" href="../assets/kept-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kept">
-  <meta property="og:title" content="Kept — Modifiez ce que vous copiez sur Mac">
-  <meta property="og:description" content="Un gestionnaire de presse-papiers local pour Mac. Modifiez textes, captures d’écran, images, vidéos et PDF compatibles avant de les coller ou partager.">
+  <meta property="og:title" content="Kept – Éditeur de PDF et historique du presse-papiers pour Mac">
+  <meta property="og:description" content="Cliquez sur une ligne du PDF et écrivez. Signez et annotez des PDF, des captures et des vidéos, et retrouvez tout ce que vous avez copié, sur votre Mac.">
   <meta property="og:url" content="https://yunusislegel-kept.github.io/kept-support/fr/">
   <meta property="og:image" content="https://yunusislegel-kept.github.io/kept-support/assets/kept-social-preview.png">
   <meta property="og:image:width" content="1200">
@@ -36,285 +37,134 @@
   <meta property="og:locale:alternate" content="pt_BR">
   <meta property="og:locale:alternate" content="ja_JP">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Kept — Modifiez ce que vous copiez sur Mac">
-  <meta name="twitter:description" content="Un gestionnaire de presse-papiers local pour Mac. Modifiez textes, captures d’écran, images, vidéos et PDF compatibles avant de les coller ou partager.">
-  <meta name="twitter:image" content="https://yunusislegel-kept.github.io/kept-support/assets/kept-social-preview.png">
   <link rel="stylesheet" href="../assets/site.css">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kept: Clipboard & PDF Editor","applicationCategory":"ProductivityApplication","operatingSystem":"macOS 13.0 or later","url":"https://yunusislegel-kept.github.io/kept-support/fr/","downloadUrl":"https://apps.apple.com/app/id6772479708","image":"https://yunusislegel-kept.github.io/kept-support/assets/kept-social-preview.png","description":"Un gestionnaire de presse-papiers local pour Mac. Modifiez textes, captures d’écran, images, vidéos et PDF compatibles avant de les coller ou partager.","softwareVersion":"2.0","author":{"@type":"Person","name":"Yunus İşlegel"},"offers":{"@type":"Offer","category":"Free download with optional one-time in-app purchase"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Kept: Clipboard & PDF Editor","applicationCategory":"ProductivityApplication","operatingSystem":"macOS 13.0 or later","url":"https://yunusislegel-kept.github.io/kept-support/fr/","downloadUrl":"https://apps.apple.com/app/id6772479708","image":"https://yunusislegel-kept.github.io/kept-support/assets/kept-icon.png","screenshot":"https://yunusislegel-kept.github.io/kept-support/assets/pictures/fr/pdf.webp","description":"Cliquez sur une ligne du PDF et écrivez. Signez et annotez des PDF, des captures et des vidéos, et retrouvez tout ce que vous avez copié, sur votre Mac.","inLanguage":"fr","author":{"@type":"Person","name":"Yunus İşlegel"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD","category":"Free download with an optional one-time in-app purchase"}}</script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Aller au contenu</a>
+  <a class="skip" href="#main">Aller au contenu</a>
 
-  <div class="site-shell">
-    <header class="site-header" data-header>
-      <nav class="nav-shell glass" aria-label="Navigation principale">
-        <a class="brand" href="../index.html" aria-label="Kept">
-          <img src="../assets/KeptLogo.png" width="42" height="42" alt="">
-          <span>Kept</span>
-        </a>
+  <header class="bar">
+    <a class="brand" href="./"><img src="../assets/kept-icon.png" width="36" height="36" alt="">Kept</a>
+    <nav aria-label="Menu principal">
+      <a class="wide" href="../privacy.html">Confidentialité</a>
+      <a class="wide" href="../support.html">Assistance</a>
+      <details class="languages">
+        <summary aria-label="Langue">Français</summary>
+        <ul>
+          <li><a href="../" lang="en" hreflang="en">English</a></li>
+          <li><a href="../tr/" lang="tr" hreflang="tr">Türkçe</a></li>
+          <li><a href="../de/" lang="de" hreflang="de">Deutsch</a></li>
+          <li><a href="../fr/" lang="fr" hreflang="fr" aria-current="page">Français</a></li>
+          <li><a href="../es/" lang="es" hreflang="es">Español</a></li>
+          <li><a href="../pt-BR/" lang="pt-BR" hreflang="pt-BR">Português</a></li>
+          <li><a href="../ja/" lang="ja" hreflang="ja">日本語</a></li>
+        </ul>
+      </details>
+      <a class="button small" href="https://apps.apple.com/app/id6772479708">Télécharger</a>
+    </nav>
+  </header>
 
-        <div class="nav-links" id="primary-navigation">
-          <a href="#studios">Studios</a>
-          <a href="#workflow">Fonctionnement</a>
-          <a href="../privacy.html">Confidentialité</a>
-          <a href="../support.html">Assistance</a>
-        </div>
+  <main id="main">
+    <section class="hero">
+      <h1>Cliquez sur une ligne du PDF et écrivez</h1>
+      <div class="lead">
+        <p>Kept réunit un éditeur de PDF et l’historique du presse-papiers dans une seule app Mac. Corrigez ce que vous avez copié, puis collez-le où vous voulez.</p>
+        <a class="button" href="https://apps.apple.com/app/id6772479708">Télécharger dans le Mac App Store</a>
+        <p class="note">Gratuit pour commencer. macOS 13 ou version ultérieure.</p>
+      </div>
+      <img class="window" src="../assets/pictures/fr/pdf.webp" srcset="../assets/pictures/fr/pdf-small.webp 1060w, ../assets/pictures/fr/pdf.webp 2120w" sizes="(max-width: 1208px) 95vw, 1160px" width="1060" height="660" alt="Une facture ouverte dans Kept. Le curseur est dans le total, qui vient d’être modifié." fetchpriority="high" decoding="async">
+    </section>
 
-        <div class="nav-actions">
-          <label class="language-control">
-            <span class="sr-only">Choisir la langue</span>
-            <span aria-hidden="true">文A</span>
-            <select data-language-picker aria-label="Choisir la langue">
-              <option value="en">English</option>
-              <option value="tr">Türkçe</option>
-              <option value="de">Deutsch</option>
-              <option value="fr" selected>Français</option>
-              <option value="es">Español</option>
-              <option value="pt-BR">Português</option>
-              <option value="ja">日本語</option>
-            </select>
-          </label>
-          <a class="button button-small button-bright" href="https://apps.apple.com/app/id6772479708" data-app-store-link>Voir sur l’App Store</a>
-          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Ouvrir le menu de navigation" data-menu-toggle>
-            <span></span><span></span>
-          </button>
-        </div>
-      </nav>
-    </header>
+    <section class="facts" aria-labelledby="pdf">
+      <h2 class="hidden" id="pdf">Ce que vous pouvez faire avec un PDF</h2>
+      <div><h3>Modifier le texte</h3><p>Kept reprend la police, la taille et la couleur. Chaque étape s’annule avec ⌘Z.</p></div>
+      <div><h3>Signer et annoter</h3><p>Ajoutez une signature, du surlignage, des dessins, des flèches, des images et votre propre texte.</p></div>
+      <div><h3>Déplacer les images</h3><p>Déplacez, remplacez ou supprimez les images et les logos d’une page.</p></div>
+      <div><h3>Lire une page numérisée</h3><p>Reconnaissez le texte d’une page numérisée, directement sur votre Mac.</p></div>
+    </section>
 
-    <main id="main">
-      <section class="hero section-pad" aria-labelledby="hero-title">
-        <div class="hero-copy reveal">
-          <p class="eyebrow"><span></span>Le presse-papiers, repensé.</p>
-          <h1 id="hero-title">Modifiez ce que vous copiez. <em>Collez-le là où il faut.</em></h1>
-          <p class="hero-lead">Kept conserve l’historique de votre presse-papiers sur votre Mac et vous permet de modifier textes, captures d’écran, images, vidéos et PDF compatibles avant de les coller, exporter ou partager, sans ouvrir une autre app.</p>
-          <div class="hero-actions">
-            <a class="button button-large button-bright" href="https://apps.apple.com/app/id6772479708">Voir sur le Mac App Store</a>
-            <a class="button button-large button-quiet" href="#flow-demo">Essayer le flux Kept</a>
-          </div>
-          <p class="trust-note"><span aria-hidden="true"></span>Pas de compte. Pas de cloud. Vos contenus restent sur votre Mac.</p>
-        </div>
+    <section class="row">
+      <div><h2>Tout ce que vous copiez, au même endroit</h2><p>Textes, liens, code, couleurs, images, PDF, vidéos et fichiers. Voyez ce que contient un élément avant de le coller et épinglez ce qui vous sert souvent.</p></div>
+      <img class="window" src="../assets/pictures/fr/library.webp" srcset="../assets/pictures/fr/library-small.webp 1060w, ../assets/pictures/fr/library.webp 2120w" sizes="(max-width: 860px) 95vw, 752px" width="1060" height="660" alt="La fenêtre de Kept : les types à gauche, les copies au milieu, l’image choisie à droite." loading="lazy" decoding="async">
+    </section>
 
-        <div class="flow-wrap reveal" id="flow-demo">
-          <div class="flow-stage glass" data-flow-stage
-               data-picked="Sélectionné"
-               data-edited="Modifié"
-               data-complete="Prêt à coller"
-               data-idle="En attente"
-               data-step-choose="Choisir"
-               data-step-edit="Modifier"
-               data-step-finish="Coller">
-            <div class="glass-refraction" aria-hidden="true"></div>
-            <div class="flow-topline">
-              <span>Flux Kept</span>
-              <span data-flow-count>00 / 03</span>
-            </div>
+    <section class="row">
+      <div><h2>Retrouvez tout sans la souris</h2><p>Appuyez sur ⌘⇧V dans n’importe quelle app, tapez un mot, puis Retour. Vous pouvez aussi mettre plusieurs éléments à la file et les coller dans l’ordre.</p></div>
+      <img class="window" src="../assets/pictures/fr/panel.webp" srcset="../assets/pictures/fr/panel-small.webp 700w, ../assets/pictures/fr/panel.webp 1400w" sizes="(max-width: 860px) 95vw, 752px" width="700" height="460" alt="Le Panneau rapide. On cherche « facture » et l’aperçu montre la facture." loading="lazy" decoding="async">
+    </section>
 
-            <ol class="flow-progress" aria-label="Progression du flux Kept">
-              <li class="is-active" data-flow-progress="1"><span>1</span><strong>Choisir</strong></li>
-              <li data-flow-progress="2"><span>2</span><strong>Modifier</strong></li>
-              <li data-flow-progress="3"><span>3</span><strong>Coller</strong></li>
-            </ol>
+    <section class="row">
+      <div><h2>Flèches, numéros et flou</h2><p>Recadrez une capture d’écran, montrez l’essentiel et floutez ce que personne ne doit voir. Le résultat est dans le presse-papiers, l’original reste.</p></div>
+      <img class="window" src="../assets/pictures/fr/image.webp" srcset="../assets/pictures/fr/image-small.webp 1060w, ../assets/pictures/fr/image.webp 2120w" sizes="(max-width: 860px) 95vw, 752px" width="1060" height="660" alt="Une capture d’écran avec des numéros, une flèche et des adresses floutées." loading="lazy" decoding="async">
+    </section>
 
-            <p class="flow-directive" data-flow-directive aria-live="polite">Choisissez une carte ou faites-la glisser dans Kept.</p>
+    <section class="row">
+      <div><h2>Raccourcissez une vidéo, montrez l’essentiel</h2><p>Raccourcissez-la, recadrez-la, et placez flèches, texte ou flou exactement où il faut.</p></div>
+      <img class="window" src="../assets/pictures/fr/video.webp" srcset="../assets/pictures/fr/video-small.webp 1060w, ../assets/pictures/fr/video.webp 2120w" sizes="(max-width: 860px) 95vw, 752px" width="1060" height="660" alt="Une vidéo d’un lac avec un titre et une flèche. En dessous, la partie conservée est marquée." loading="lazy" decoding="async">
+    </section>
 
-            <div class="source-orbit" aria-label="Choisissez un contenu copié">
-              <button class="source-card source-card-text" type="button" draggable="true" data-flow-source="text" aria-pressed="false">
-                <span class="file-mark mark-text">Aa</span>
-                <span>Texte</span>
-              </button>
-              <button class="source-card source-card-image is-selected" type="button" draggable="true" data-flow-source="image" aria-pressed="true">
-                <span class="file-mark mark-image"></span>
-                <span>Capture d’écran</span>
-              </button>
-              <button class="source-card source-card-video" type="button" draggable="true" data-flow-source="video" aria-pressed="false">
-                <span class="file-mark mark-video"></span>
-                <span>Vidéo</span>
-              </button>
-              <button class="source-card source-card-pdf" type="button" draggable="true" data-flow-source="pdf" aria-pressed="false">
-                <span class="file-mark mark-pdf">PDF</span>
-                <span>PDF compatible</span>
-              </button>
-            </div>
+    <section class="row">
+      <h2>Tout reste sur votre Mac</h2>
+      <div class="large">
+        <ul>
+          <li>Pas de compte, pas de cloud, pas de suivi.</li>
+          <li>Ce que les gestionnaires de mots de passe marquent comme privé n’est pas enregistré.</li>
+          <li>Les mots de passe, clés et numéros de carte sont masqués avant l’enregistrement.</li>
+          <li>Kept fonctionne sans autorisation particulière. macOS n’en demande une que si vous voulez que Kept appuie sur ⌘V à votre place.</li>
+        </ul>
+        <p><a href="../privacy.html">Lire la politique de confidentialité (en anglais)</a></p>
+      </div>
+    </section>
 
-            <div class="flow-machine" data-flow-dropzone aria-label="Déposer le contenu sélectionné dans Kept">
-              <div class="machine-depth depth-three"></div>
-              <div class="machine-depth depth-two"></div>
-              <div class="machine-depth depth-one"></div>
-              <div class="machine-face">
-                <div class="machine-bar">
-                  <span class="traffic"><i></i><i></i><i></i></span>
-                  <span>Éditeur Kept</span>
-                  <span class="machine-status" data-flow-status aria-live="polite">En attente</span>
-                </div>
-                <div class="machine-content">
-                  <img src="../assets/KeptLogo.png" width="72" height="72" alt="">
-                  <div>
-                  <strong data-flow-title>Choisir</strong>
-                    <span data-flow-description>Choisissez une carte ou faites-la glisser dans Kept.</span>
-                  </div>
-                </div>
-                <div class="edit-strip" aria-label="Actions de modification">
-                  <button type="button" data-flow-edit>Faire une retouche</button>
-                  <button type="button" data-flow-paste disabled>Coller où vous voulez</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="flow-caption">
-              <p data-flow-message aria-live="polite">En attente</p>
-              <button type="button" data-flow-reset>Recommencer</button>
-            </div>
-          </div>
-          <p class="flow-hint">Essayez : choisissez un élément copié, modifiez-le, puis collez-le.</p>
-        </div>
-      </section>
-
-      <section class="proof-rail section-pad reveal" aria-label="Le flux de travail Kept">
-        <div><span>01</span><strong>Copier</strong><small>Tout contenu utile</small></div>
-        <i aria-hidden="true"></i>
-        <div><span>02</span><strong>Modifier</strong><small>Directement dans Kept</small></div>
-        <i aria-hidden="true"></i>
-        <div><span>03</span><strong>Coller ou partager</strong><small>À l’endroit voulu</small></div>
-        <div class="local-chip"><b></b>Stocké localement sur votre Mac</div>
-      </section>
-
-      <section class="studios section-pad" id="studios" aria-labelledby="studios-title">
-        <div class="section-heading reveal">
-          <p class="eyebrow"><span></span>Quatre éditeurs pratiques</p>
-          <h2 id="studios-title">Un presse-papiers. Moins de détours.</h2>
-          <p>Ouvrez l’éditeur adapté à ce que vous avez copié, effectuez la petite modification nécessaire et reprenez votre travail.</p>
-        </div>
-
-        <div class="studio-grid">
-          <article class="studio-card studio-text reveal">
-            <div class="studio-visual text-visual" aria-hidden="true">
-              <div class="text-line line-one"></div><div class="text-line line-two"></div><div class="text-cursor"></div>
-            </div>
-            <p class="card-index">01 / TEXT</p>
-            <h3>Retouchez votre texte</h3>
-            <p>Réécrivez, mettez en forme et réutilisez le texte copié sans interrompre votre travail.</p>
-          </article>
-
-          <article class="studio-card studio-image reveal">
-            <div class="studio-visual image-visual" aria-hidden="true">
-              <div class="crop-frame"><span></span><span></span><span></span><span></span></div>
-            </div>
-            <p class="card-index">02 / IMAGE</p>
-            <h3>Ajustez une capture d’écran</h3>
-            <p>Recadrez et annotez vos captures ou images, ajoutez du texte puis partagez-les en quelques clics.</p>
-          </article>
-
-          <article class="studio-card studio-video reveal">
-            <div class="studio-visual video-visual" aria-hidden="true">
-              <div class="play-mark"></div><div class="timeline"><i></i><i></i><i></i><i></i><b></b></div>
-            </div>
-            <p class="card-index">03 / VIDEO</p>
-            <h3>Raccourcissez une vidéo</h3>
-            <p>Coupez et recadrez une vidéo, puis ajoutez du texte temporisé ou des formes avant de l’envoyer.</p>
-          </article>
-
-          <article class="studio-card studio-pdf reveal">
-            <div class="studio-visual pdf-visual" aria-hidden="true">
-              <div class="pdf-page back-page"></div><div class="pdf-page front-page"><i></i><i></i><i></i><b>PDF</b></div>
-            </div>
-            <p class="card-index">04 / PDF</p>
-            <h3>Modifiez un PDF compatible</h3>
-            <p>Modifiez le texte et les objets compatibles, ou ajoutez du texte, des images, des signatures, des surlignages et des formes. Gérez les pages dans le même éditeur.</p>
-          </article>
-        </div>
-      </section>
-
-      <section class="workflow section-pad" id="workflow" aria-labelledby="workflow-title">
-        <div class="workflow-intro reveal">
-          <p class="eyebrow"><span></span>Restez dans votre tâche</p>
-          <h2 id="workflow-title">L’étape manquante entre copier et coller.</h2>
-          <p>Kept transforme l’historique du presse-papiers en espace de travail, pour qu’une petite correction ne vous oblige pas à passer par trois autres apps.</p>
-        </div>
-
-        <div class="workflow-track">
-          <article class="workflow-step reveal">
-            <span>01</span>
-            <div><h3>Copiez comme d’habitude</h3><p>Kept garde textes, liens, code, couleurs, images, vidéos, PDF, fichiers, contacts et événements accessibles par recherche sur votre Mac.</p></div>
-            <div class="step-object object-copy" aria-hidden="true"><i></i><i></i><i></i></div>
-          </article>
-          <article class="workflow-step reveal">
-            <span>02</span>
-            <div><h3>Effectuez la modification</h3><p>Ouvrez l’éditeur adapté depuis Kept ou le panneau rapide. Ne changez que ce qui doit l’être.</p></div>
-            <div class="step-object object-edit" aria-hidden="true"><i></i><i></i><i></i></div>
-          </article>
-          <article class="workflow-step reveal">
-            <span>03</span>
-            <div><h3>Collez, exportez ou partagez</h3><p>Envoyez le résultat là où il doit aller, ou conservez une copie modifiée sans perdre l’original.</p></div>
-            <div class="step-object object-paste" aria-hidden="true"><i></i><b></b></div>
-          </article>
-        </div>
-      </section>
-
-      <section class="media-section section-pad" id="film" aria-labelledby="film-title">
-        <div class="section-heading reveal">
-          <p class="eyebrow"><span></span>Une vraie app, un vrai flux</p>
-          <h2 id="film-title">Voyez les détours disparaître.</h2>
-          <p>Regardez Kept prendre en charge captures d’écran, vidéos et PDF compatibles, de la copie au partage.</p>
-        </div>
-
-        <div class="media-frame glass reveal" data-media-frame>
-          <video controls playsinline preload="metadata" poster="../assets/media/kept-demo-poster.jpg" data-product-video aria-label="Vidéo de démonstration de Kept">
-            <source src="../assets/media/kept-demo.mp4" type="video/mp4">
-            <track kind="captions" srclang="en" label="English" src="../assets/media/kept-demo-en.vtt" default>
-          </video>
-          <div class="media-fallback" data-media-fallback>
-            <img src="../assets/KeptLogo.png" width="88" height="88" alt="">
-            <div><strong>Le flux Kept est disponible plus haut</strong><span>Utilisez l’aperçu interactif pendant le chargement de la vidéo.</span></div>
-          </div>
-        </div>
-      </section>
-
-      <section class="privacy-section section-pad" id="privacy" aria-labelledby="privacy-title">
-        <div class="privacy-card glass reveal">
-          <div>
-            <p class="eyebrow"><span></span>Local par conception</p>
-            <h2 id="privacy-title">Votre presse-papiers reste le vôtre.</h2>
-            <p>Kept est conçu pour le travail qui doit rester sur votre Mac. Le contenu de votre presse-papiers n’est pas envoyé vers un service cloud Kept.</p>
-            <a class="text-link" href="../privacy.html">Lire la politique de confidentialité <span aria-hidden="true">↗</span></a>
-          </div>
+    <section class="row">
+      <h2>Commencez gratuitement, achetez Pro une seule fois</h2>
+      <div class="plans">
+        <div>
+          <h3>Gratuit</h3>
           <ul>
-            <li><span></span>Aucun compte ni connexion</li>
-            <li><span></span>Aucune synchronisation cloud du presse-papiers</li>
-            <li><span></span>Autorisation d’accessibilité facultative, uniquement pour le collage direct</li>
+            <li>Les 25 derniers éléments</li>
+            <li>La recherche, les Sessions et les six thèmes</li>
+            <li>3 éléments épinglés et 1 texte enregistré</li>
+            <li>3 modifications enregistrées de PDF, 3 d’images et 3 de vidéos</li>
           </ul>
         </div>
-      </section>
-
-      <section class="final-cta section-pad reveal" aria-labelledby="cta-title">
-        <img src="../assets/KeptLogo.png" width="92" height="92" alt="">
-        <p class="eyebrow"><span></span>Copiez. Modifiez. Continuez.</p>
-        <h2 id="cta-title">Réunissez l’essentiel du copier-coller au même endroit.</h2>
-        <p>Essayez Kept sur votre Mac. S’il convient à votre façon de travailler, débloquez tous les éditeurs à vie avec un achat unique.</p>
-        <div class="hero-actions">
-          <a class="button button-large button-bright" href="https://apps.apple.com/app/id6772479708">Télécharger Kept sur le Mac App Store</a>
-          <a class="button button-large button-quiet" href="../support.html">Accéder à l’assistance</a>
+        <div>
+          <h3>Kept Pro, sans abonnement</h3>
+          <ul>
+            <li>Historique sans limite</li>
+            <li>Épingles, modifications et textes enregistrés illimités</li>
+            <li>Filtres par type et Mode privé</li>
+            <li>Jusqu’à 100 règles pour les apps et les sites web</li>
+          </ul>
         </div>
-        <small>Essai gratuit. Déblocage à vie par achat unique disponible.</small>
-      </section>
-    </main>
-
-    <footer class="site-footer section-pad">
-      <div class="footer-brand">
-        <a class="brand" href="../index.html"><img src="../assets/KeptLogo.png" width="38" height="38" alt=""><span>Kept</span></a>
-        <p>Un espace local de presse-papiers et de modification pour Mac.</p>
       </div>
-      <div class="footer-links">
-        <a href="../privacy.html">Confidentialité</a>
-        <a href="../support.html">Assistance</a>
-        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Conditions</a>
-        <a href="mailto:keptsupport@gmail.com">Contact</a>
-      </div>
-      <p class="footer-meta">© 2026 Kept · Développé indépendamment en Türkiye</p>
-    </footer>
-  </div>
+    </section>
 
-  <noscript><div class="noscript">JavaScript est nécessaire pour la démonstration interactive du flux Kept.</div></noscript>
-  <script src="../assets/site.js" defer></script>
+    <section class="row">
+      <h2>Questions</h2>
+      <div class="questions">
+        <details><summary>Kept peut-il modifier tous les PDF ?</summary><p>Non. Certains sont protégés ou signés, d’autres sont construits de telle façon qu’une modification les abîmerait. Kept vous le dit et n’y touche pas. Un PDF peut peser jusqu’à 250 Mo et, dans un long document, vous pouvez modifier les 80 premières pages.</p></details>
+        <details><summary>Kept envoie-t-il ce que je copie ?</summary><p>Non. Tout ce que vous copiez et modifiez reste sur votre Mac. Kept n’a ni serveur ni compte. Votre navigateur ou votre app de messagerie ne s’ouvrent que si vous cliquez sur un lien vers notre site ou l’assistance, et aucun élément n’est jamais joint. Apple gère les achats.</p></details>
+        <details><summary>Kept peut-il coller à ma place ?</summary><p>Oui, si vous le souhaitez. Choisir un élément le copie, et vous appuyez sur ⌘V là où vous en avez besoin. Activez « Coller automatiquement » et Kept appuie sur ⌘V pour vous. macOS ne le permet qu’avec votre autorisation, demandée une seule fois. Tout le reste fonctionne sans elle.</p></details>
+        <details><summary>Que devient l’original quand je modifie ?</summary><p>Il reste. « Terminé » enregistre votre modification comme nouvel élément, la copie et ferme l’éditeur. Pour changer l’original, choisissez « Remplacer l’original » dans le menu à côté de « Terminé ».</p></details>
+        <details><summary>Puis-je déplacer mon historique vers un autre Mac ?</summary><p>Oui. Exportez tous les éléments dans Réglages → Sauvegardes, transférez le fichier par AirDrop ou sur un disque, puis importez-le sur l’autre Mac. La version gratuite importe les 25 plus récents, Pro les importe tous.</p></details>
+      </div>
+    </section>
+
+    <section class="end">
+      <h2>Copiez. Corrigez. Collez.</h2>
+      <a class="button" href="https://apps.apple.com/app/id6772479708">Télécharger dans le Mac App Store</a>
+    </section>
+  </main>
+
+  <footer>
+    <nav aria-label="Plus">
+      <a href="../privacy.html">Confidentialité</a>
+      <a href="../support.html">Assistance</a>
+      <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">Conditions d’utilisation</a>
+      <a href="mailto:keptsupport@gmail.com">Contact</a>
+    </nav>
+    <p>© 2026 Kept</p>
+  </footer>
 </body>
 </html>
