@@ -47,7 +47,7 @@ for (const name of ["support.html", "privacy.html", "404.html"]) {
   pages[name] = await readFile(path.join(root, name), "utf8");
   await checkFiles(name, root, pages[name]);
 }
-for (const file of ["robots.txt", "sitemap.xml", "assets/kept-social-preview.png"]) {
+for (const file of ["robots.txt", "sitemap.xml", "assets/retype-social-preview.png"]) {
   check(await exists(path.join(root, file)), `missing required file: ${file}`);
 }
 

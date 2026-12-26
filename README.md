@@ -1,6 +1,6 @@
-# Kept website
+# Retype website
 
-The product, support and privacy pages of Kept for Mac: https://yunusislegel-kept.github.io/kept-support/
+The product, support and privacy pages of Retype for Mac, called Kept until version 2.0: https://yunusislegel-kept.github.io/kept-support/
 
 Plain HTML and CSS, no scripts, no tracking. GitHub Pages publishes the `main` branch from the root folder.
 
@@ -13,7 +13,7 @@ Plain HTML and CSS, no scripts, no tracking. GitHub Pages publishes the `main` b
 | Support and privacy pages, English | `support.html`, `privacy.html` |
 | Look | `assets/site.css` |
 | App pictures, one folder per language | `assets/pictures/` (sizes in `sizes.json`) |
-| Picture for shared links, 1200 × 630 | `assets/kept-social-preview.png` |
+| Picture for shared links, 1200 × 630 | `assets/retype-social-preview.png` |
 
 Then build, check and look at it:
 
@@ -27,10 +27,10 @@ The build writes `index.html`, the language folders, `sitemap.xml` and `robots.t
 
 ## Keep these addresses
 
-The app and the App Store link to `support.html` and `privacy.html`. Do not rename them.
+The app and the App Store link to `support.html` and `privacy.html`. Do not rename them, and leave the repository its old name: the address of the site comes from it.
 
 The privacy policy names GitHub Pages as the web host. If the site moves, change that line and the date in the same step. For another address, build with `KEPT_SITE_URL="https://example.com" node scripts/build-site.mjs`; `firebase.json` holds settings for Firebase Hosting.
 
 ## Not used any more
 
-`assets/site.js`, `assets/KeptLogo.png` and `assets/media/` belong to the page before December 2026.
+`assets/site.js`, `assets/KeptLogo.png`, `assets/kept-icon.png`, `assets/kept-social-preview.png` and `assets/media/` belong to earlier versions of the page. Old links may still point to them.
